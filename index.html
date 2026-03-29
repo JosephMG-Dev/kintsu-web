@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Kintsu | Psicología Infanto-Juvenil</title>
+    <meta name="description"
+        content="Psicología clínica para niños y adolescentes. Terapia basada en evidencia y materiales educativos divertidos.">
+
+    <link rel="icon" href="assets/images/logo.png" type="image/png">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Kintsu | Psicología Infanto-Juvenil">
+    <meta property="og:description"
+        content="Terapia de juego y evaluación psicológica para niños. Construyendo puentes de comunicación en familia.">
+    <meta property="og:image" content="assets/images/yassuri_profile.jpg">
+    <meta property="og:url" content="https://kintsu.pe">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Fredoka:wght@400;600&family=Patrick+Hand&display=swap"
+        rel="stylesheet">
+
+    <link rel="preload" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+          as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Tarjetón de presentación para Google (problema 11) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "MedicalBusiness",
+      "name": "Kintsu — Psicología Infanto-Juvenil",
+      "description": "Terapia psicológica clínica para niños y adolescentes. Espacio de terapia basada en evidencia y aprendizaje emocional en Lima, Perú.",
+      "url": "https://kintsu.pe",
+      "telephone": "+51994446930",
+      "email": "psic.yassurimelgarejo@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Lima",
+        "addressCountry": "PE"
+      },
+      "areaServed": {
+        "@type": "City",
+        "name": "Lima"
+      },
+      "priceRange": "S/ 35 - S/ 150",
+      "openingHours": "Mo-Sa 09:00-19:00",
+      "medicalSpecialty": "Psicología Clínica Infanto-Juvenil",
+      "employee": {
+        "@type": "Person",
+        "name": "Yassuri Melgarejo Gan",
+        "jobTitle": "Psicóloga Clínica",
+        "identifier": "C.Ps.P. 60458"
+      },
+      "sameAs": [
+        "https://www.instagram.com/yassurimg",
+        "https://www.facebook.com/yassurisarelly.melgarejogan.9"
+      ]
+    }
+    </script>
+</head>
+
+<body>
+    <script>
+        (function () {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.classList.add('dark-mode');
+            }
+        })();
+    </script>
+
+    <header class="header">
+        <div class="container header-container">
+            <a href="#" class="logo">
+                <img src="assets/images/logo.png" alt="Kintsu Logo" width="40" height="40">
+                <span>Kintsu</span>
+            </a>
+            <nav class="nav">
+                <ul class="nav-list" id="nav-list">
+                    <li><a href="#sobre-mi" class="nav-link">Sobre Mí</a></li>
+                    <li><a href="#servicios" class="nav-link">Servicios</a></li>
+                    <li><a href="#aprende" class="nav-link">Recursos</a></li>
+                    <li><a href="#tienda" class="nav-link">Tienda</a></li>
+                    <li><a href="#faq" class="nav-link btn-primary">Preguntas Frecuentes</a></li>
+                    <li class="nav-theme-item">
+                        <button class="theme-toggle" id="themeToggle" aria-label="Cambiar modo oscuro" aria-pressed="false">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </li>
+                </ul>
+                <div class="mobile-controls">
+                    <!-- Solo visible en móvil/tablet — botón de tema en la barra -->
+                    <button class="theme-toggle" id="mobileThemeToggle"
+                            aria-label="Cambiar modo oscuro" aria-pressed="false">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn"
+                            aria-label="Abrir menú de navegación"
+                            aria-expanded="false"
+                            aria-controls="nav-list">
+                        <i class="fas fa-bars" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section id="inicio" class="hero">
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <h1>Construyendo puentes de <span class="highlight">comunicación</span> entre padres e hijos</h1>
+                    <p>El juego es el lenguaje natural de los niños. Descubre un espacio de terapia basada en evidencia
+                        y aprendizaje emocional divertido.</p>
+                    <div class="hero-btns">
+                        <a href="#contacto" class="btn btn-primary">Agendar Cita</a>
+                        <a href="#tienda" class="btn btn-secondary">Ver Materiales</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="blob-shape"></div>
+                    <img src="assets/images/yassuri_profile.jpg" alt="Niños jugando" class="hero-img-main"
+                        style="display:none;">
+
+                    <div class="hero-illustration">
+                        <i class="fas fa-shapes fa-spin-hover"></i>
+                        <i class="fas fa-rocket fa-bounce-hover"></i>
+                        <i class="fas fa-heart fa-beat-hover"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="wave-bottom">
+                <svg viewBox="0 0 1440 320" xmlns="http://www.w3.org/2000/svg">
+                    <path fill="var(--background)" fill-opacity="1"
+                        d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z">
+                    </path>
+                </svg>
+            </div>
+        </section>
+
+        <section id="sobre-mi" class="about">
+            <div class="container about-container">
+                <div class="about-image">
+                    <div class="image-frame">
+                        <img src="assets/images/yassuri_profile.jpg" alt="Yassuri Melgarejo Gan - Psicóloga"
+                            loading="lazy" width="600" height="750" decoding="async">
+                    </div>
+                    <div class="badge">
+                        <i class="fas fa-certificate"></i>
+                        <span>CPsP 60458</span>
+                    </div>
+                </div>
+                <div class="about-content">
+                    <span class="subtitle">¿Quién soy?</span>
+                    <h2>Hola, soy Yassuri Melgarejo Gan</h2>
+                    <p class="lead">Psicóloga clínica especializada en población infanto-juvenil.</p>
+                    <p>Mi misión es crear puentes de comunicación entre padres e hijos. Creo firmemente que el juego es
+                        el lenguaje natural de los niños. Por eso, he creado <strong>Kintsu</strong>, un espacio donde
+                        ofrezco terapia basada en evidencia y diseño materiales que hacen del aprendizaje emocional una
+                        aventura divertida.</p>
+                    <div class="about-features">
+                        <div class="feature">
+                            <i class="fas fa-heart"></i>
+                            <span>Terapia con Amor</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-brain"></i>
+                            <span>Basada en Evidencia</span>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-puzzle-piece"></i>
+                            <span>Aprendizaje Lúdico</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="servicios" class="services">
+            <div class="wave-top">
+                <svg viewBox="0 0 1440 320" xmlns="http://www.w3.org/2000/svg">
+                    <path fill="var(--background)" fill-opacity="1"
+                        d="M0,224L48,213.3C96,203,192,181,288,181.3C384,181,480,203,576,224C672,245,768,267,864,250.7C960,235,1056,181,1152,165.3C1248,149,1344,171,1392,181.3L1440,192L1440,0L1392,0C1344,0,1248,0,1152,0C1056,0,960,0,864,0C768,0,672,0,576,0C480,0,384,0,288,0C192,0,96,0,48,0L0,0Z">
+                    </path>
+                </svg>
+            </div>
+
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="subtitle">Lo que ofrezco</span>
+                    <h2>Mis Servicios</h2>
+                    <p>Acompañamiento profesional para el bienestar de tu familia.</p>
+                </div>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="icon-box color-1"><i class="fas fa-child"></i></div>
+                        <h3>Terapia Infanto-Juvenil</h3>
+                        <p>Espacio seguro para abordar dificultades emocionales y conductuales mediante el juego y
+                            técnicas especializadas.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="icon-box color-2"><i class="fas fa-clipboard-list"></i></div>
+                        <h3>Evaluaciones Psicológicas</h3>
+                        <p>Proceso diagnóstico integral para comprender las necesidades específicas de desarrollo y
+                            aprendizaje.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="icon-box color-3"><i class="fas fa-users"></i></div>
+                        <h3>Asesoría a Padres</h3>
+                        <p>Orientación y herramientas prácticas para fortalecer la crianza y mejorar la dinámica
+                            familiar.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="metodologia" class="methodology">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="subtitle">Cómo trabajo</span>
+                    <h2>El Camino a la Calma</h2>
+                    <p>Un proceso claro y acompañado en 3 simples pasos.</p>
+                </div>
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-number">1</div>
+                        <div class="step-icon"><i class="fas fa-comments"></i></div>
+                        <h3>Evaluación Inicial</h3>
+                        <p>Nos conocemos en una primera sesión para entender a fondo las necesidades de tu hijo y tu
+                            familia.</p>
+                    </div>
+                    <div class="step-connector"><i class="fas fa-chevron-right"></i></div>
+                    <div class="step-card">
+                        <div class="step-number">2</div>
+                        <div class="step-icon"><i class="fas fa-puzzle-piece"></i></div>
+                        <h3>Plan de Juego</h3>
+                        <p>Iniciamos las sesiones terapéuticas usando el juego y herramientas basadas en evidencia.</p>
+                    </div>
+                    <div class="step-connector"><i class="fas fa-chevron-right"></i></div>
+                    <div class="step-card">
+                        <div class="step-number">3</div>
+                        <div class="step-icon"><i class="fas fa-star"></i></div>
+                        <h3>Resultados</h3>
+                        <p>Te brindo herramientas prácticas para casa y evaluamos juntos el progreso y bienestar.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="aprende" class="resources">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="subtitle">Recursos para Padres</span>
+                    <h2>Aprende con Kintsu</h2>
+                    <p>Herramientas prácticas, lecturas y guías gratuitas para la crianza.</p>
+                </div>
+                <div class="resources-grid">
+                    <div class="resource-card">
+                        <div class="resource-icon color-1"><i class="fas fa-book-reader"></i></div>
+                        <h3>¿Berrinche o Crisis?</h3>
+                        <p>Aprende a diferenciar estos comportamientos y descubre estrategias efectivas para actuar en
+                            cada caso.</p>
+                    </div>
+                    <div class="resource-card highlight-card">
+                        <span class="tag-free">Gratis</span>
+                        <div class="resource-icon color-2"><i class="fas fa-file-download"></i></div>
+                        <h3>Kit de Calma (PDF)</h3>
+                        <p>Descarga estas tarjetas imprimibles con técnicas de respiración para ayudar a tu hijo a
+                            volver a la calma.</p>
+                        <a href="#" class="btn btn-primary btn-sm">Descargar PDF</a>
+                    </div>
+                    <div class="resource-card">
+                        <div class="resource-icon color-3"><i class="fas fa-brain"></i></div>
+                        <h3>El Cerebro del Niño</h3>
+                        <p>Entiende cómo funciona el desarrollo emocional de tu pequeño para conectar mejor con sus
+                            necesidades.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tienda" class="store">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="subtitle">Materiales Educativos</span>
+                    <h2>Tienda Kintsu</h2>
+                    <p>Herramientas lúdicas diseñadas para el desarrollo emocional.</p>
+                </div>
+                <div class="products-grid">
+                    <div class="product-card">
+                        <div class="product-image">
+                            <div class="placeholder-img color-1"><i class="fas fa-shapes"></i></div>
+                            <span class="tag">Nuevo</span>
+                        </div>
+                        <div class="product-info">
+                            <h3>Kit de Emociones</h3>
+                            <p>Tarjetas ilustradas para identificar emociones.</p>
+                            <div class="price-action">
+                                <span class="price">S/ 45.00</span>
+                                <button class="btn-icon" aria-label="Añadir Kit de Emociones al carrito"><i
+                                        class="fas fa-shopping-cart"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">
+                            <div class="placeholder-img color-2"><i class="fas fa-gamepad"></i></div>
+                        </div>
+                        <div class="product-info">
+                            <h3>Juego de Mesa "Conecta"</h3>
+                            <p>Para fortalecer vínculos familiares.</p>
+                            <div class="price-action">
+                                <span class="price">S/ 60.00</span>
+                                <button class="btn-icon" aria-label="Añadir Juego Conecta al carrito"><i
+                                        class="fas fa-shopping-cart"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image">
+                            <div class="placeholder-img color-3"><i class="fas fa-book-open"></i></div>
+                        </div>
+                        <div class="product-info">
+                            <h3>Cuentos Terapéuticos</h3>
+                            <p>Historias para trabajar la ansiedad.</p>
+                            <div class="price-action">
+                                <span class="price">S/ 35.00</span>
+                                <button class="btn-icon" aria-label="Añadir Cuentos Terapéuticos al carrito"><i
+                                        class="fas fa-shopping-cart"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center mt-4">
+                    <a href="#" class="btn btn-secondary">Ver todos los productos</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq" class="faq">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="subtitle">Dudas Comunes</span>
+                    <h2>Preguntas Frecuentes</h2>
+                    <p>Resolvemos las consultas más habituales sobre nuestros servicios.</p>
+                </div>
+                <div class="faq-container">
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>¿Cuánto dura una sesión?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Cada sesión tiene una duración de <strong>45 a 50 minutos</strong>, tiempo suficiente
+                                para trabajar de manera efectiva con tu pequeño en un ambiente cómodo y seguro.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>¿Aceptan seguro médico?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>No trabajamos con seguros médicos, pero aceptamos diversos <strong>medios de
+                                    pago</strong> para tu comodidad:</p>
+                            <ul>
+                                <li><i class="fas fa-check"></i> Billeteras virtuales: Yape, Plin, Tunki</li>
+                                <li><i class="fas fa-check"></i> Transferencias bancarias: Interbank, BCP</li>
+                                <li><i class="fas fa-check"></i> PayPal</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>¿Cómo sé si mi hijo necesita terapia?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Es importante estar atento a ciertas señales. Considera buscar apoyo profesional si notas
+                                que tu pequeño:</p>
+                            <ul>
+                                <li><i class="fas fa-heart"></i> Está más <strong>irritable, triste o ansioso</strong>
+                                    de lo habitual</li>
+                                <li><i class="fas fa-heart"></i> Ha cambiado su <strong>comportamiento</strong> de forma
+                                    notable</li>
+                                <li><i class="fas fa-heart"></i> Tiene <strong>dificultades en la escuela</strong> o
+                                    para relacionarse</li>
+                                <li><i class="fas fa-heart"></i> Presenta <strong>regresiones</strong> en su desarrollo
+                                </li>
+                                <li><i class="fas fa-heart"></i> Ha experimentado <strong>cambios en su sueño o
+                                        apetito</strong></li>
+                                <li><i class="fas fa-heart"></i> Ha vivido situaciones difíciles como
+                                    <strong>separación, duelo o bullying</strong>
+                                </li>
+                            </ul>
+                            <p class="highlight-text">Consultar a tiempo permite entender lo que está pasando y
+                                acompañarlo con el cuidado emocional que merece.</p>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <button class="faq-question">
+                            <span>¿Atienden de manera virtual o presencial?</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Ofrecemos dos modalidades para adaptarnos a tus necesidades:</p>
+                            <ul>
+                                <li><i class="fas fa-video"></i> <strong>Sesiones virtuales:</strong> A través de
+                                    videollamada, desde la comodidad de tu hogar</li>
+                                <li><i class="fas fa-home"></i> <strong>Atención a domicilio:</strong> Nos desplazamos
+                                    hasta tu hogar para mayor comodidad</li>
+                            </ul>
+                            <p><em>Actualmente no contamos con consultorio presencial.</em></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-banner">
+            <div class="container">
+                <div class="cta-content">
+                    <h2>¿Listo para fortalecer el vínculo con tu hijo?</h2>
+                    <p>Da el primer paso hacia el bienestar emocional de tu familia.</p>
+                    <a href="#contacto" class="btn btn-primary btn-lg">Empezar Ahora</a>
+                </div>
+            </div>
+        </section>
+
+    </main><!-- ← cierre correcto de main, fuera del footer -->
+
+        <footer class="footer">
+            <div class="container footer-content">
+                <div class="footer-logo">
+                    <h3>Kintsu</h3>
+                    <p>Creciendo juntos, paso a paso.</p>
+                </div>
+                <div class="footer-links">
+                    <a href="#inicio">Inicio</a>
+                    <a href="#sobre-mi">Sobre Mí</a>
+                    <a href="#servicios">Servicios</a>
+                    <a href="#tienda">Tienda</a>
+                </div>
+                <div class="copyright">
+                    <p>© <span id="copyrightYear">2025</span> Kintsu. Todos los derechos reservados.</p>
+                </div>
+            </div>
+        </footer>
+
+        <div id="contactModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+            <div class="modal-overlay"></div>
+            <div class="modal-content modal-sm">
+                <button class="modal-close" onclick="closeContactModal()" aria-label="Cerrar ventana de contacto">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+                <div class="modal-header">
+                    <h2 id="modalTitle">¡Hablemos! <i class="fas fa-heart" aria-hidden="true"></i></h2>
+                    <p>Estoy aquí para ayudarte en tu proceso de crecimiento</p>
+                </div>
+                <div class="modal-body">
+                    <div class="location-notice">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <p>Servicio disponible exclusivamente para <strong>Lima, Perú</strong> <br>(Atención Virtual y a
+                            Domicilio)</p>
+                    </div>
+                    <div class="contact-options-container">
+                        <h3><i class="fas fa-phone-alt"></i> Contacto Directo</h3>
+                        <div class="contact-method">
+                            <a href="https://wa.me/51994446930" target="_blank" class="contact-btn whatsapp-btn">
+                                <i class="fab fa-whatsapp"></i>
+                                <div>
+                                    <strong>WhatsApp</strong>
+                                    <span>+51 994 446 930</span>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="contact-method">
+                            <a href="mailto:psic.yassurimelgarejo@gmail.com" class="contact-btn email-btn">
+                                <i class="fas fa-envelope"></i>
+                                <div>
+                                    <strong>Email</strong>
+                                    <span>psic.yassurimelgarejo@gmail.com</span>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="social-media text-center">
+                            <h4>Sígueme en redes</h4>
+                            <div class="social-links-modal justify-center">
+                                <a href="https://www.instagram.com/yassurimg" target="_blank" title="Instagram"
+                                    aria-label="Ir a Instagram de Yassuri">
+                                    <i class="fab fa-instagram"></i>
+                                </a>
+                                <a href="https://www.facebook.com/yassurisarelly.melgarejogan.9" target="_blank"
+                                    title="Facebook" aria-label="Ir a Facebook de Yassuri">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                                <a href="#" target="_blank" title="TikTok" aria-label="Ir a TikTok de Yassuri">
+                                    <i class="fab fa-tiktok"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <a href="https://wa.me/51994446930" class="whatsapp-float" target="_blank" aria-label="Contactar por WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+            <span class="whatsapp-tooltip">¿Dudas? ¡Escríbeme!</span>
+        </a>
+
+        <button id="scrollTopBtn" class="scroll-top-btn" aria-label="Volver al inicio">
+            <i class="fas fa-arrow-up"></i>
+        </button>
+
+        <script src="script.js" defer></script>
+</body>
+
+</html>

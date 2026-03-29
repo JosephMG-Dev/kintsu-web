@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Kintsu Admin | Gestión Clínica</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="admin.css">
+
+
+</head>
+
+<body>
+
+    <!-- ===== PANTALLA DE LOGIN ===== -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-card">
+            <div class="login-brand">
+                <div class="login-logo"><i class="fas fa-brain"></i></div>
+                <h1>Kintsu Admin</h1>
+                <p class="login-subtitle">Acceso exclusivo para profesionales</p>
+            </div>
+
+            <div class="login-form">
+                <label for="passwordInput">Contraseña</label>
+                <div class="password-wrapper">
+                    <input
+                        type="password"
+                        id="passwordInput"
+                        placeholder="Ingresa tu contraseña"
+                        autocomplete="current-password"
+                        onkeydown="if(event.key==='Enter') handleLogin()">
+                    <button type="button" class="toggle-pass" onclick="togglePasswordVisibility()" aria-label="Mostrar contraseña">
+                        <i class="fas fa-eye" id="eyeIcon"></i>
+                    </button>
+                </div>
+                <div id="loginError" class="login-error" role="alert" aria-live="polite"></div>
+                <button class="btn-login" onclick="handleLogin()">
+                    <i class="fas fa-lock-open"></i> Ingresar al Panel
+                </button>
+            </div>
+
+            <p class="login-footer">Kintsu · Psicología Infanto-Juvenil</p>
+        </div>
+    </div>
+    <!-- ===== FIN LOGIN ===== -->
+
+    <div class="sidebar">
+        <div class="brand"><i class="fas fa-brain"></i> Kintsu Admin</div>
+        <div class="menu-item active" data-section="dashboard" role="button" tabindex="0" aria-label="Ir al Inicio">
+            <i class="fas fa-home" aria-hidden="true"></i> <span>Inicio</span>
+        </div>
+        <div class="menu-item" data-section="pacientes" role="button" tabindex="0" aria-label="Ir a Pacientes">
+            <i class="fas fa-users" aria-hidden="true"></i> <span>Pacientes</span>
+        </div>
+        <div class="menu-item" data-section="informes" role="button" tabindex="0" aria-label="Ir a Informes">
+            <i class="fas fa-file-medical" aria-hidden="true"></i> <span>Informes</span>
+        </div>
+        <div class="menu-item" data-section="calendario" role="button" tabindex="0" aria-label="Ir al Calendario">
+            <i class="fas fa-calendar-alt" aria-hidden="true"></i> <span>Calendario</span>
+        </div>
+
+        <div class="sidebar-spacer"></div>
+
+        <button class="btn-logout" id="btnLogout" aria-label="Cerrar sesión">
+            <i class="fas fa-right-from-bracket" aria-hidden="true"></i> <span>Cerrar Sesión</span>
+        </button>
+    </div>
+
+    <div class="main">
+
+        <div id="dashboard" class="section active">
+            <div class="header-admin">
+                <div>
+                    <h2>Hola, Yassuri 👋</h2>
+                    <p class="dashboard-subtitle">Aquí tienes el resumen de hoy.</p>
+                </div>
+            </div>
+
+            <div class="card card--hero">
+                <h3><i class="fas fa-clock" aria-hidden="true"></i> Próxima Cita</h3>
+                <div class="next-appointment">
+                    <div>
+                        <p class="appointment-time">4:00 PM</p>
+                        <p class="appointment-name">Valentina (5 años)</p>
+                        <span class="appointment-badge">
+                            <i class="fas fa-video" aria-hidden="true"></i> Sesión Virtual
+                        </span>
+                    </div>
+                    <div class="appointment-avatar" aria-hidden="true">V</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Accesos Rápidos</h3>
+                <div class="quick-actions">
+                    <button class="btn-generate btn-generate--sm" data-section="informes" id="btnQuickInforme">
+                        <i class="fas fa-plus" aria-hidden="true"></i> Nuevo Informe
+                    </button>
+                    <button class="btn-generate btn-generate--sm btn-generate--secondary" id="btnVerAgenda"
+                            onclick="window.open('https://calendly.com', '_blank')">
+                        <i class="fas fa-calendar-check" aria-hidden="true"></i> Ver Agenda Completa
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="pacientes" class="section">
+            <div class="header-admin">
+                <h2>Mis Pacientes</h2>
+                <input type="search" id="searchPatients" placeholder="Buscar..." class="patient-search"
+                       aria-label="Buscar paciente por nombre">
+            </div>
+            <!-- Los pacientes se renderizan desde JS (MOCK_PATIENTS en admin.js) -->
+            <div class="patient-list" id="patientList" aria-label="Lista de pacientes"></div>
+        </div>
+
+        <div id="patientPanel" class="patient-detail-overlay" role="dialog" aria-labelledby="panelName" aria-modal="true">
+            <div class="panel-header">
+                <h2 id="panelName">Valentina</h2>
+                <button id="btnClosePanel" class="btn-panel-close" aria-label="Cerrar panel del paciente">
+                    <i class="fas fa-times" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <div class="patient-summary">
+                <p><strong>Edad:</strong> <span id="panelAge">5 años</span></p>
+                <p><strong>Motivo:</strong> Berrinches y dificultad para seguir normas.</p>
+                <p><strong>Próxima Cita:</strong> Hoy, 4:00 PM</p>
+            </div>
+
+            <h3><i class="fas fa-folder-open" aria-hidden="true"></i> Historia Clínica (PDFs)</h3>
+            <div class="file-list">
+                <div class="file-item">
+                    <div class="file-item__info">
+                        <i class="fas fa-file-pdf file-icon" aria-hidden="true"></i>
+                        <div>
+                            <strong>Evaluación Inicial.pdf</strong>
+                            <small class="file-date">20 Nov 2024</small>
+                        </div>
+                    </div>
+                    <a href="#" class="file-link">Ver</a>
+                </div>
+                <div class="file-item">
+                    <div class="file-item__info">
+                        <i class="fas fa-file-pdf file-icon" aria-hidden="true"></i>
+                        <div>
+                            <strong>Informe Evolutivo 1.pdf</strong>
+                            <small class="file-date">05 Dic 2024</small>
+                        </div>
+                    </div>
+                    <a href="#" class="file-link">Ver</a>
+                </div>
+            </div>
+
+            <button class="btn-generate panel-add-btn" id="btnPanelNewReport">
+                <i class="fas fa-plus" aria-hidden="true"></i> Agregar Nuevo Informe
+            </button>
+        </div>
+
+        <div id="informes" class="section">
+            <div class="header-admin">
+                <h2><i class="fas fa-file-medical"></i> Documentos Clínicos</h2>
+            </div>
+
+            <!-- SELECTOR DE TIPO -->
+            <div class="doc-type-selector">
+                <button class="doc-type-btn active" id="btn-tipo-nota" onclick="seleccionarTipo('nota', this)">
+                    <i class="fas fa-pen-to-square"></i>
+                    <strong>Nota de Sesión</strong>
+                    <span>Registro rápido post-sesión</span>
+                </button>
+                <button class="doc-type-btn" id="btn-tipo-informe" onclick="seleccionarTipo('informe', this)">
+                    <i class="fas fa-file-lines"></i>
+                    <strong>Informe de Evaluación</strong>
+                    <span>Documento formal completo</span>
+                </button>
+                <button class="doc-type-btn" id="btn-tipo-constancia" onclick="seleccionarTipo('constancia', this)">
+                    <i class="fas fa-certificate"></i>
+                    <strong>Constancia de Atención</strong>
+                    <span>Certificado para padres/colegios</span>
+                </button>
+            </div>
+
+            <div class="card">
+
+                <!-- ====== FORMULARIO: NOTA DE SESIÓN ====== -->
+                <div id="form-nota" class="doc-form">
+                    <div class="form-grid">
+                        <div>
+                            <label>Nombre del Paciente <span class="req">*</span></label>
+                            <input type="text" id="notaNombre" placeholder="Ej: Valentina">
+                        </div>
+                        <div>
+                            <label>Edad</label>
+                            <input type="text" id="notaEdad" placeholder="Ej: 5 años">
+                        </div>
+                        <div>
+                            <label>Fecha de Sesión <span class="req">*</span></label>
+                            <input type="date" id="notaFecha">
+                        </div>
+                        <div>
+                            <label>N° de Sesión</label>
+                            <input type="number" id="notaNumero" placeholder="Ej: 4" min="1">
+                        </div>
+                        <div class="full-width">
+                            <label>Objetivos trabajados en esta sesión <span class="req">*</span></label>
+                            <textarea id="notaObjetivos" style="min-height:80px;"
+                                placeholder="Ej: Trabajamos técnicas de respiración para la calma y el juego simbólico orientado a la identificación de emociones."></textarea>
+                        </div>
+                        <div class="full-width">
+                            <label>Observaciones conductuales</label>
+                            <textarea id="notaObservaciones"
+                                placeholder="Ej: Se mostró colaboradora, con mejor tolerancia a la frustración respecto a la sesión anterior. Verbalizó sentirse nerviosa antes de las pruebas del colegio."></textarea>
+                        </div>
+                        <div class="full-width">
+                            <label>Tareas / Actividades para casa</label>
+                            <textarea id="notaTareas" style="min-height:80px;"
+                                placeholder="Ej: Practicar la respiración de la tortuga una vez al día. Llenar el termómetro de emociones cada noche con mamá."></textarea>
+                        </div>
+                        <div class="full-width">
+                            <label>Próxima sesión / Notas adicionales</label>
+                            <input type="text" id="notaProxima" placeholder="Ej: Próxima cita el martes 03/04 a las 4:00 PM. Traer cuaderno de emociones.">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ====== FORMULARIO: INFORME DE EVALUACIÓN ====== -->
+                <div id="form-informe" class="doc-form" style="display:none;">
+                    <div class="form-grid">
+                        <div>
+                            <label>Nombre del Paciente <span class="req">*</span></label>
+                            <input type="text" id="iaNombre" placeholder="Ej: Valentina">
+                        </div>
+                        <div>
+                            <label>Edad <span class="req">*</span></label>
+                            <input type="text" id="iaEdad" placeholder="Ej: 5 años 3 meses">
+                        </div>
+                        <div class="full-width">
+                            <label>Motivo de Consulta <span class="req">*</span></label>
+                            <textarea id="iaMotivo" style="min-height:90px;"
+                                placeholder="Ej: Los padres refieren que la niña presenta dificultades para controlar sus emociones, con episodios frecuentes de llanto e irritabilidad tanto en casa como en el colegio."></textarea>
+                        </div>
+                        <div class="full-width">
+                            <label>Técnicas e Instrumentos Utilizados</label>
+                            <textarea id="iaInstrumentos" style="min-height:80px;"
+                                placeholder="Ej:&#10;- Hora de juego diagnóstica&#10;- Test de la Familia (L. Corman)&#10;- Entrevista semiestructurada a padres"></textarea>
+                        </div>
+                        <div class="full-width">
+                            <label>Observación de Conducta</label>
+                            <textarea id="iaObservacion"
+                                placeholder="Ej: La paciente se mostró colaboradora al inicio de la sesión, con contacto visual adecuado y lenguaje fluido. Durante las actividades lúdicas se observó baja tolerancia a la frustración al no lograr el resultado esperado."></textarea>
+                        </div>
+                        <div class="full-width">
+                            <label>Resultados y Conclusiones</label>
+                            <textarea id="iaConclusiones"
+                                placeholder="Ej: A partir de la evaluación realizada se evidencian indicadores compatibles con ansiedad por separación. La paciente muestra recursos emocionales adecuados para su edad y buena disposición al vínculo terapéutico."></textarea>
+                        </div>
+                        <div class="full-width">
+                            <label>Recomendaciones</label>
+                            <textarea id="iaRecomendaciones"
+                                placeholder="Ej:&#10;1. Iniciar proceso terapéutico con enfoque en regulación emocional.&#10;2. Psicoeducación a los padres sobre estrategias de acompañamiento emocional.&#10;3. Evaluación de seguimiento en 3 meses."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ====== FORMULARIO: CONSTANCIA DE ATENCIÓN ====== -->
+                <div id="form-constancia" class="doc-form" style="display:none;">
+                    <div class="form-grid">
+                        <div>
+                            <label>Nombre del Paciente <span class="req">*</span></label>
+                            <input type="text" id="consNombre" placeholder="Ej: Valentina García Pérez">
+                        </div>
+                        <div>
+                            <label>Edad</label>
+                            <input type="text" id="consEdad" placeholder="Ej: 5 años">
+                        </div>
+                        <div>
+                            <label>Tipo de Atención <span class="req">*</span></label>
+                            <select id="consTipo">
+                                <option value="">— Seleccionar —</option>
+                                <option value="Terapia Psicológica Infanto-Juvenil">Terapia Psicológica</option>
+                                <option value="Evaluación Psicológica">Evaluación Psicológica</option>
+                                <option value="Asesoría a Padres">Asesoría a Padres</option>
+                                <option value="Terapia de Juego">Terapia de Juego</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label>N° de Sesiones Realizadas</label>
+                            <input type="number" id="consNumSesiones" placeholder="Ej: 8" min="1">
+                        </div>
+                        <div class="full-width">
+                            <label>Período de Atención <span class="req">*</span></label>
+                            <input type="text" id="consPeriodo" placeholder="Ej: noviembre 2024 — marzo 2025">
+                        </div>
+                        <div class="full-width">
+                            <label>Motivo de la Constancia <span style="font-weight:400;color:#999;">(opcional)</span></label>
+                            <input type="text" id="consMotivoCert" placeholder="Ej: para fines de trámite escolar / para los fines que el interesado estime conveniente">
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-generate" id="btnGenerar" onclick="generarDocumento()">
+                    <i class="fas fa-file-lines"></i> Generar Documento
+                </button>
+
+                <div id="resultadoInforme"></div>
+
+                <div id="pdfActions" class="pdf-actions">
+                    <button class="btn-edit" id="btnEditar" onclick="toggleEditarInforme()">
+                        <i class="fas fa-pen"></i> Editar
+                    </button>
+                    <button class="btn-pdf" onclick="descargarPDF()">
+                        <i class="fas fa-file-pdf"></i> Descargar PDF
+                    </button>
+                    <button class="btn-copy" onclick="copiarInforme()">
+                        <i class="fas fa-copy"></i> Copiar Texto
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="calendario" class="section">
+            <h2>Mi Calendario</h2>
+            <div class="card card--calendar">
+                <div class="calendar-placeholder">
+                    <i class="fas fa-calendar-check calendar-placeholder__icon" aria-hidden="true"></i>
+                    <h3>Aquí aparecerá tu agenda</h3>
+                    <p class="calendar-placeholder__text">
+                        Para integrar tu calendario real, reemplaza este bloque con el código &ldquo;Embed&rdquo; que te da Calendly.
+                    </p>
+                    <a href="https://calendly.com/app/login" target="_blank" rel="noopener noreferrer"
+                       class="btn-generate btn-generate--inline">
+                        Ir a mi Calendly
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="admin.js"></script>
+</body>
+
+</html>

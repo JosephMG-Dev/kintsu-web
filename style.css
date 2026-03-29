@@ -1,0 +1,1853 @@
+:root {
+    /* --- PALETA DE COLORES --- */
+    --primary: #4ECDC4;          /* Turquesa principal */
+    --primary-dark: #3dbdb5;
+    --secondary: #FFE66D;        /* Amarillo */
+    --secondary-dark: #f7d74d;
+    --accent: #FF6B6B;           /* Rojo/coral */
+    --yellow-icon: #e6c200;      /* Amarillo oscuro para íconos sobre fondo claro */
+
+    --background: #F7FFF7;
+    --surface: #FFFFFF;
+    --section-alt-bg: #F0F7F4;
+
+    --text: #2D3436;
+    --text-light: #636e72;
+    --white: #FFFFFF;
+
+    --header-bg: rgba(247, 255, 247, 0.95);
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    --border-color: #eee;
+
+    --hero-gradient: linear-gradient(135deg, #F7FFF7 0%, #E0F7FA 100%);
+
+    --radius: 16px;
+    --font-main: 'Outfit', sans-serif;
+    --font-display: 'Fredoka', sans-serif;
+    --font-hand: 'Patrick Hand', cursive;
+
+    /* Tipografía fluida — mínimo en 360px, máximo en 1200px */
+    --text-h1: clamp(1.9rem, 5vw + 0.5rem, 3.5rem);
+    --text-h2: clamp(1.5rem, 3.5vw + 0.4rem, 2.5rem);
+    --text-h3: clamp(1.1rem, 2vw + 0.3rem, 1.5rem);
+}
+
+/* --- VARIABLES MODO OSCURO --- */
+body.dark-mode {
+    --background: #121212;
+    --surface: #1E1E1E;
+    --section-alt-bg: #181818;
+
+    --text: #E0E0E0;
+    --text-light: #B0B0B0;
+
+    --header-bg: rgba(18, 18, 18, 0.95);
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    --border-color: #333;
+
+    --hero-gradient: linear-gradient(135deg, #121212 0%, #1F2933 100%);
+
+    --img-opacity: 0.85;
+}
+
+/* Transiciones suaves */
+body,
+.header,
+.service-card,
+.product-card,
+.feature,
+.faq-item,
+.faq-question,
+.resource-card,
+.step-card,
+.modal-content,
+.location-notice {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* --- Reset & Base --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* Elimina el flash azul/gris del tap en iOS y Android */
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* scroll-behavior solo si el usuario NO prefiere movimiento reducido */
+@media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Tipografía */
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--text);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+/* --- NAVEGACIÓN POR TECLADO (Tab) --- */
+/* Muestra un borde visible SOLO cuando navegas con teclado (Tab), nunca al hacer clic */
+:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+/* Quita cualquier estilo de foco al hacer clic o tocar con el dedo */
+:focus:not(:focus-visible) {
+    outline: none;
+}
+
+/* Evita que botones y enlaces queden "marcados" tras el tap en móvil */
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible) {
+    outline: none;
+    box-shadow: none;
+    /* Revertir estilos que puedan quedar pegados */
+    background-color: unset;
+}
+
+/* Caso específico del theme-toggle: no debe quedarse verde al tocar */
+.theme-toggle:focus:not(:focus-visible) {
+    background-color: transparent;
+    color: var(--text);
+}
+
+/* Botones del nav tampoco deben quedar resaltados */
+.nav-link:focus:not(:focus-visible),
+.btn:focus:not(:focus-visible) {
+    background-color: unset;
+    color: unset;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+    opacity: var(--img-opacity, 1);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.mt-4 {
+    margin-top: 2rem;
+}
+
+.subtitle {
+    color: var(--primary);
+    font-family: var(--font-hand);
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+/* --- SECCIONES (SOLUCIÓN DE ESPACIOS) --- */
+section {
+    scroll-margin-top: 100px;
+}
+
+/* Compensa el menú fijo */
+
+.hero {
+    padding-top: 140px;
+    padding-bottom: 60px;
+    position: relative;
+    background: var(--hero-gradient);
+    overflow: hidden;
+    z-index: 1;
+}
+
+/* AQUÍ SE ARREGLA EL ESPACIO ENTRE 'SOBRE MÍ' Y 'SERVICIOS' */
+.about {
+    padding-top: 60px;
+    padding-bottom: 0px;
+}
+
+.services {
+    padding-top: 40px;
+    padding-bottom: 60px;
+    background-color: var(--section-alt-bg);
+}
+
+.methodology,
+.resources,
+.store,
+.faq {
+    padding: 60px 0;
+}
+
+/* --- HEADER --- */
+.header {
+    padding: 20px 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    background-color: var(--header-bg);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+    /* will-change da el hint al compositor sin el efecto secundario
+       de 'contain: layout' que confina position:absolute hijos */
+    will-change: padding, box-shadow;
+}
+
+.header.scrolled {
+    padding: 10px 0;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+.logo img {
+    height: 40px;
+}
+
+.nav-list {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.nav-link {
+    font-weight: 500;
+    position: relative;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+/* Animación elegante para enlaces del menú */
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background-color: var(--primary);
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--primary);
+}
+
+.nav-link.btn-primary {
+    background: linear-gradient(135deg, var(--primary) 0%, #3dbdb5 100%);
+    color: #ffffff !important;
+    padding: 10px 24px;
+    border-radius: 25px;
+    box-shadow: 0 4px 12px rgba(78, 205, 196, 0.25);
+    transition: all 0.3s ease;
+}
+
+.nav-link.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(78, 205, 196, 0.4);
+}
+
+.mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: var(--text);
+    cursor: pointer;
+    /* Touch target mínimo WCAG 44px */
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+}
+
+.theme-toggle {
+    background: none;
+    border: 2px solid var(--primary);
+    color: var(--text);
+    min-width: 44px;   /* Touch target WCAG — antes 40px */
+    min-height: 44px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    margin-left: 15px;
+}
+
+.theme-toggle:hover {
+    background-color: var(--primary);
+    color: var(--white);
+}
+
+.mobile-controls {
+    display: none;
+    align-items: center;
+    gap: 10px;
+}
+
+/* --- HERO CONTENT --- */
+.hero-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-content h1 {
+    font-size: var(--text-h1); /* antes: 3.5rem fijo — ahora fluido */
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero-content .highlight {
+    color: var(--primary);
+    position: relative;
+    display: inline-block;
+}
+
+.hero-content .highlight::after {
+    content: '';
+    position: absolute;
+    bottom: 5px;
+    left: 0;
+    width: 100%;
+    height: 10px;
+    background-color: var(--secondary);
+    opacity: 0.4;
+    z-index: -1;
+    border-radius: 5px;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    color: var(--text-light);
+    margin-bottom: 30px;
+    max-width: 500px;
+}
+
+.hero-btns {
+    display: flex;
+    gap: 15px;
+}
+
+.hero-image {
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+.hero-illustration {
+    font-size: 5rem;
+    color: var(--primary);
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    align-items: center;
+    height: 300px;
+}
+
+.wave-bottom {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    line-height: 0;
+}
+
+.wave-bottom path {
+    fill: var(--background);
+    transition: fill 0.3s ease;
+}
+
+/* --- DECORACIÓN (Olas) --- */
+.wave-top {
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+    transform: rotate(180deg);
+    z-index: 1;
+}
+
+.wave-top svg {
+    position: relative;
+    display: block;
+    width: calc(100% + 1.3px);
+    height: 60px;
+}
+
+.wave-top path {
+    fill: var(--background);
+}
+
+.parallax-shape {
+    position: absolute;
+    border-radius: 50%;
+    z-index: 0;
+    pointer-events: none;
+}
+
+.shape-circle {
+    width: 100px;
+    height: 100px;
+    background-color: var(--secondary);
+    opacity: 0.3;
+    filter: blur(40px);
+}
+
+.shape-triangle {
+    width: 0;
+    height: 0;
+    border-left: 30px solid transparent;
+    border-right: 30px solid transparent;
+    border-bottom: 50px solid var(--primary);
+    opacity: 0.2;
+    transform: rotate(15deg);
+}
+
+/* --- BOTONES (Limpios) --- */
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.2s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-3px) scale(1.05);
+}
+
+/* Efecto de presión al hacer click */
+.btn:active,
+.btn-icon:active,
+.faq-question:active {
+    transform: scale(0.95) !important;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: #ffffff;
+    box-shadow: 0 4px 15px rgba(78, 205, 196, 0.3);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+}
+
+.btn-secondary {
+    background-color: var(--secondary);
+    color: var(--text);
+    box-shadow: 0 4px 15px rgba(255, 230, 109, 0.3);
+}
+
+.btn-secondary:hover {
+    background-color: var(--secondary-dark);
+}
+
+.btn-icon {
+    min-width: 44px;   /* Touch target WCAG — antes 40px */
+    min-height: 44px;
+    border-radius: 50%;
+    background-color: var(--secondary);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.3s;
+    color: var(--text);
+}
+
+.btn-icon:hover {
+    background-color: var(--secondary-dark);
+}
+
+.btn-sm {
+    padding: 10px 25px;
+    font-size: 0.9rem;
+}
+
+.btn-lg {
+    padding: 15px 40px;
+    font-size: 1.1rem;
+}
+
+/* --- ABOUT --- */
+.about-image {
+    position: relative;
+    display: flex;
+    justify-content: center;
+}
+
+.about-container {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 60px;
+    align-items: center;
+}
+
+.image-frame {
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border: 5px solid var(--surface);
+    position: relative;
+    z-index: 1;
+}
+
+.image-frame img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+.badge {
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    background-color: var(--secondary);
+    padding: 10px 20px;
+    border-radius: 50px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    z-index: 2;
+    color: var(--text);
+}
+
+.about-content h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+.about-content .lead {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--primary);
+    margin-bottom: 20px;
+}
+
+.about-content p {
+    color: var(--text-light);
+    margin-bottom: 30px;
+}
+
+.about-features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.feature {
+    text-align: center;
+    padding: 20px;
+    background-color: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.feature:hover {
+    transform: translateY(-5px);
+}
+
+.feature i {
+    font-size: 2rem;
+    color: var(--accent);
+    margin-bottom: 10px;
+}
+
+.feature span {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* --- SERVICES --- */
+.section-header {
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.section-header h2 {
+    font-size: var(--text-h2); /* antes: 2.5rem fijo — ahora fluido */
+    margin-bottom: 15px;
+}
+
+.services-grid {
+    display: grid;
+    /* min(100%, 300px) evita overflow en viewports < 300px sin media query */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 30px;
+}
+
+.service-card {
+    background-color: var(--surface);
+    padding: 40px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+}
+
+.service-card:hover {
+    transform: translateY(-10px);
+}
+
+.icon-box {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    margin-bottom: 25px;
+}
+
+.color-1 {
+    background-color: rgba(78, 205, 196, 0.15);
+    color: var(--primary);
+}
+
+.color-2 {
+    background-color: rgba(255, 230, 109, 0.2);
+    color: var(--yellow-icon);
+}
+
+.color-3 {
+    background-color: rgba(255, 107, 107, 0.15);
+    color: var(--accent);
+}
+
+.service-card h3 {
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+}
+
+.service-card p {
+    color: var(--text-light);
+    margin-bottom: 25px;
+}
+
+.text-link {
+    color: var(--primary);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+/* --- METHODOLOGY (Tarjetas Igualadas) --- */
+.steps-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: stretch;
+    /* Altura igual para todas */
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.step-card {
+    flex: 1;
+    min-width: 250px;
+    text-align: center;
+    background-color: var(--surface);
+    padding: 40px 20px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.step-icon {
+    font-size: 2.5rem;
+    color: var(--primary);
+    margin-bottom: 20px;
+    margin-top: 10px;
+    flex-shrink: 0;
+}
+
+.step-card h3 {
+    font-size: 1.3rem;
+    margin-bottom: 15px;
+    min-height: 3rem;
+    /* Espacio fijo para título */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.step-card p {
+    color: var(--text-light);
+    font-size: 0.95rem;
+    min-height: 80px;
+    /* Espacio fijo para texto */
+    margin: 0;
+}
+
+.step-number {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 40px;
+    background-color: var(--accent);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.2rem;
+    border: 3px solid var(--background);
+}
+
+.step-connector {
+    font-size: 1.5rem;
+    color: var(--text-light);
+    opacity: 0.3;
+    align-self: center;
+}
+
+/* --- STORE (Tarjetas Igualadas) --- */
+.store {
+    position: relative;
+    z-index: 1;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 30px;
+    position: relative;
+    z-index: 2;
+    margin-bottom: 30px;
+    align-items: stretch;
+}
+
+.store .text-center {
+    position: relative;
+    z-index: 10;
+    margin-top: 60px;
+    display: block;
+    clear: both;
+}
+
+.product-card {
+    background-color: var(--surface);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transform: translateZ(0);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+}
+
+.product-image {
+    height: 250px;
+    background-color: var(--section-alt-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.placeholder-img {
+    font-size: 4rem;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.tag {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background-color: var(--accent);
+    color: #ffffff;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.product-info {
+    padding: 25px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-info h3 {
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+    line-height: 1.4;
+}
+
+.product-info p {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+.price-action {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 15px;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+body.dark-mode .price-action {
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.price {
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--primary);
+}
+
+/* --- RESOURCES --- */
+.resources-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.resource-card {
+    background-color: var(--surface);
+    padding: 40px 30px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+.resource-card.highlight-card {
+    border: 2px solid var(--primary);
+    background-color: rgba(78, 205, 196, 0.03);
+}
+
+body.dark-mode .resource-card.highlight-card {
+    background-color: rgba(78, 205, 196, 0.1);
+}
+
+.tag-free {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background-color: var(--accent);
+    color: white;
+    font-size: 0.8rem;
+    font-weight: bold;
+    padding: 5px 10px;
+    border-radius: 20px;
+}
+
+.resource-icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+}
+
+.resource-icon.color-1 {
+    background-color: rgba(78, 205, 196, 0.15);
+    color: var(--primary);
+}
+
+.resource-icon.color-2 {
+    background-color: rgba(255, 230, 109, 0.2);
+    color: #e6c200;
+}
+
+.resource-icon.color-3 {
+    background-color: rgba(255, 107, 107, 0.15);
+    color: var(--accent);
+}
+
+.resource-card h3 {
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+}
+
+.resource-card p {
+    color: var(--text-light);
+    font-size: 0.95rem;
+    margin-bottom: 25px;
+    flex-grow: 1;
+}
+
+/* --- FAQ MEJORADO (Estilo Tarjeta Flotante) --- */
+.faq {
+    background-color: var(--background);
+    padding: 80px 0;
+}
+
+.faq-container {
+    max-width: 800px;
+    /* Más angosto para enfocar la lectura */
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    /* Separación entre tarjetas */
+}
+
+.faq-item {
+    background-color: var(--surface);
+    border-radius: 20px;
+    /* Bordes muy redondeados (estilo friendly) */
+    border: 2px solid transparent;
+    /* Borde invisible listo para activarse */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    /* Sombra sutil */
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.faq-item:hover {
+    transform: translateY(-3px);
+    /* Efecto de levitación */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.faq-item.active {
+    border-color: var(--primary);
+    /* Borde turquesa al estar abierto */
+    box-shadow: 0 8px 30px rgba(78, 205, 196, 0.15);
+    /* Resplandor suave */
+    background-color: var(--surface);
+}
+
+.faq-question {
+    width: 100%;
+    padding: 25px 30px;
+    /* Más espacio interno */
+    background: transparent;
+    border: none;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.2rem;
+    font-weight: 600;
+    font-family: var(--font-display);
+    /* Usamos la fuente "Fredoka" aquí */
+    color: var(--text);
+    transition: color 0.3s ease;
+}
+
+.faq-question:hover {
+    color: var(--primary);
+}
+
+/* El círculo del icono */
+.faq-question i {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: var(--section-alt-bg);
+    /* Fondo grisáceo por defecto */
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    /* Efecto rebote */
+    flex-shrink: 0;
+    margin-left: 15px;
+}
+
+/* Estado activo del icono */
+.faq-item.active .faq-question i {
+    transform: rotate(180deg);
+    background-color: var(--primary);
+    color: white;
+    box-shadow: 0 4px 10px rgba(78, 205, 196, 0.4);
+}
+
+.faq-answer {
+    /* grid-template-rows: 0fr→1fr anima solo en el compositor (sin reflow) */
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.4s ease, opacity 0.35s ease;
+    opacity: 0;
+}
+
+/* Cada hijo directo necesita overflow:hidden para que coläpse a 0 */
+.faq-answer > * {
+    min-height: 0;
+    overflow: hidden;
+    padding-inline: 30px;
+}
+
+.faq-item.active .faq-answer {
+    grid-template-rows: 1fr;
+    opacity: 1;
+}
+
+.faq-item.active .faq-answer > * {
+    padding-bottom: 30px;
+}
+
+.faq-answer p {
+    font-size: 1.05rem;
+    color: var(--text-light);
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.faq-answer ul {
+    background-color: var(--section-alt-bg);
+    /* Caja diferenciada para listas */
+    padding: 20px;
+    border-radius: 12px;
+    margin: 15px 0;
+}
+
+body.dark-mode .faq-answer ul {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.faq-answer ul li {
+    padding: 8px 0;
+    color: var(--text);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.faq-answer .highlight-text {
+    background-color: rgba(255, 230, 109, 0.2);
+    /* Fondo amarillo suave */
+    padding: 20px;
+    border-left: 4px solid var(--secondary);
+    border-radius: 8px;
+    font-style: italic;
+    color: var(--text);
+    margin-top: 20px;
+}
+
+/* --- CTA Banner --- */
+.cta-banner {
+    padding: 80px 0;
+    background: linear-gradient(135deg, var(--primary) 0%, #3dbdb5 100%);
+    color: white;
+    text-align: center;
+}
+
+.cta-content h2 {
+    color: white;
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.cta-content p {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    opacity: 0.9;
+}
+
+.cta-banner .btn-primary {
+    background-color: var(--secondary);
+    color: #2D3436 !important;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.cta-banner .btn-primary:hover {
+    background-color: var(--secondary-dark);
+    transform: translateY(-3px);
+}
+
+/* --- Footer --- */
+.footer {
+    background-color: var(--text);
+    color: #ffffff;
+    padding: 60px 0 20px;
+}
+
+body.dark-mode .footer {
+    background-color: #000000;
+    color: #b0b0b0;
+}
+
+.footer-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.footer-logo h3 {
+    color: inherit;
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.footer-logo p {
+    opacity: 0.7;
+    margin-bottom: 30px;
+}
+
+.footer-links {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.footer-links a {
+    opacity: 0.8;
+    transition: opacity 0.3s;
+}
+
+.footer-links a:hover {
+    opacity: 1;
+}
+
+.copyright {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 20px;
+    width: 100%;
+    font-size: 0.9rem;
+    opacity: 0.6;
+}
+
+/* --- Modal (Fix: Dark Mode + No Scroll) --- */
+.modal {
+    /* Siempre en el DOM pero invisible — permite transiciones CSS */
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.modal--open {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    position: relative;
+    background-color: var(--surface);
+    width: 90%;
+    max-width: 1000px;
+    max-height: 98vh;
+    margin: 1vh auto;
+    border-radius: 20px;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    /* Transición de entrada/salida (reemplaza GSAP) */
+    transform: translateY(-40px);
+    opacity: 0;
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+}
+
+.modal--open .modal-content {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.modal-content::-webkit-scrollbar {
+    display: none;
+}
+
+.modal-content.modal-sm {
+    max-width: 500px;
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background-color: rgba(255, 255, 255, 0.9);
+    border: none;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.1rem;
+    color: #2D3436;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.modal-close:hover {
+    background-color: var(--accent);
+    color: white;
+    transform: rotate(90deg);
+}
+
+.modal-header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    padding: 25px 20px;
+    text-align: center;
+    color: white;
+    flex-shrink: 0;
+}
+
+.modal-header h2 {
+    color: white;
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+}
+
+.modal-header p {
+    opacity: 0.95;
+    font-size: 1rem;
+}
+
+.modal-body {
+    padding: 25px 30px;
+    flex-grow: 1;
+}
+
+.location-notice {
+    background-color: var(--section-alt-bg);
+    color: var(--text);
+    padding: 12px 15px;
+    border-radius: 12px;
+    text-align: center;
+    margin-bottom: 20px;
+    border: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+body.dark-mode .location-notice {
+    background-color: #252525;
+    border-color: #444;
+}
+
+.location-notice i {
+    font-size: 1.3rem;
+    color: var(--primary);
+}
+
+.location-notice p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.3;
+}
+
+.contact-options-container h3 {
+    text-align: center;
+    margin-bottom: 15px;
+    color: var(--text);
+    font-size: 1.2rem;
+}
+
+.contact-method {
+    margin-bottom: 10px;
+}
+
+.contact-btn {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 20px;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border: 2px solid var(--border-color);
+}
+
+.contact-btn i {
+    font-size: 1.8rem;
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+}
+
+.contact-btn div {
+    flex: 1;
+}
+
+.contact-btn strong {
+    display: block;
+    font-size: 1rem;
+    color: var(--text);
+    margin-bottom: 2px;
+}
+
+.contact-btn span {
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
+.whatsapp-btn i {
+    background-color: rgba(37, 211, 102, 0.1);
+    color: #25d366;
+}
+
+.whatsapp-btn:hover {
+    border-color: #25d366;
+    background-color: rgba(37, 211, 102, 0.05);
+}
+
+.email-btn i {
+    background-color: rgba(78, 205, 196, 0.1);
+    color: var(--primary);
+}
+
+.email-btn:hover {
+    border-color: var(--primary);
+    background-color: rgba(78, 205, 196, 0.05);
+}
+
+.social-media {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border-color);
+    text-align: center;
+}
+
+.social-media h4 {
+    font-size: 0.95rem;
+    margin-bottom: 10px;
+    color: var(--text);
+}
+
+.social-links-modal {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.social-links-modal a {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--section-alt-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text);
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+}
+
+.social-links-modal a:hover {
+    background-color: var(--primary);
+    color: white;
+    transform: translateY(-3px);
+}
+
+.social-links-modal.justify-center {
+    justify-content: center;
+}
+
+/* --- Flotantes --- */
+.whatsapp-float {
+    /* Nos aseguramos de que el globo pueda salirse del botón */
+    overflow: visible;
+}
+
+.whatsapp-tooltip {
+    position: absolute;
+    right: 75px;
+    /* Lo colocamos a la izquierda del botón */
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: var(--surface);
+    /* Usa el color de fondo de la web (blanco/oscuro) */
+    color: var(--text);
+    padding: 8px 16px;
+    border-radius: 20px;
+    /* Bordes redondeados */
+    font-size: 0.9rem;
+    font-weight: 700;
+    /* Letra negrita */
+    font-family: var(--font-display);
+    /* Tu fuente Fredoka */
+    white-space: nowrap;
+    /* Que el texto no se rompa */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    /* Sombra para resaltar */
+
+    /* Configuración de la animación */
+    opacity: 0;
+    /* Empieza invisible */
+    visibility: hidden;
+    transition: all 0.3s ease;
+    animation: showTooltip 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) 3s forwards;
+    /* ^ Aparecerá automáticamente a los 3 segundos de entrar a la web */
+}
+
+/* El triangulito que apunta al botón */
+.whatsapp-tooltip::after {
+    content: '';
+    position: absolute;
+    right: -6px;
+    top: 50%;
+    transform: translateY(-50%);
+    border-top: 6px solid transparent;
+    border-bottom: 6px solid transparent;
+    border-left: 6px solid var(--surface);
+}
+
+/* Animación de entrada (Efecto rebote) */
+@keyframes showTooltip {
+    from {
+        opacity: 0;
+        visibility: hidden;
+        transform: translate(-15px, -50%);
+        /* Entra desde la izquierda */
+    }
+
+    to {
+        opacity: 1;
+        visibility: visible;
+        transform: translate(0, -50%);
+    }
+}
+
+/* Ocultar en celulares muy pequeñitos para no tapar la pantalla */
+@media (max-width: 380px) {
+    .whatsapp-tooltip {
+        display: none;
+    }
+}
+
+.whatsapp-float {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background-color: #25d366;
+    color: #FFF;
+    border-radius: 50px;
+    text-align: center;
+    font-size: 30px;
+    box-shadow: 2px 2px 3px #999;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    animation: pulse 2s infinite;
+}
+
+.whatsapp-float:hover {
+    background-color: #128c7e;
+    transform: scale(1.1);
+}
+
+/* --- ANIMACIONES HERO (sin GSAP — CSS puro) --- */
+@keyframes heroFadeUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes heroFadeRight {
+    from { opacity: 0; transform: translateX(40px); }
+    to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes floatBounce {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-15px); }
+}
+
+/* animation-fill-mode: both → empieza invisible y termina visible */
+.hero-content h1 {
+    animation: heroFadeUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+
+.hero-content p {
+    animation: heroFadeUp 1s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both;
+}
+
+.hero-btns {
+    animation: heroFadeUp 1s cubic-bezier(0.22, 1, 0.36, 1) 0.7s both;
+}
+
+.hero-image {
+    animation: heroFadeRight 1.5s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+}
+
+/* Iconos flotantes animados (reemplaza gsap.to con yoyo) */
+.hero-illustration i:nth-child(1) { animation: floatBounce 2s ease-in-out 0s infinite; }
+.hero-illustration i:nth-child(2) { animation: floatBounce 2s ease-in-out 0.3s infinite; }
+.hero-illustration i:nth-child(3) { animation: floatBounce 2s ease-in-out 0.6s infinite; }
+
+/* --- ANIMACIONES DE SCROLL (IntersectionObserver en JS) --- */
+/* .reveal se añade por JS a las tarjetas antes de observarlas     */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal--left  { transform: translateX(-40px); }
+.reveal--right { transform: translateX(40px); }
+
+.reveal--visible {
+    opacity: 1;
+    transform: translate(0, 0);
+}
+
+/* Stagger visual entre tarjetas hermanas */
+.reveal:nth-child(2) { transition-delay: 0.1s; }
+.reveal:nth-child(3) { transition-delay: 0.2s; }
+.reveal:nth-child(4) { transition-delay: 0.3s; }
+.reveal:nth-child(5) { transition-delay: 0.4s; }
+
+/* --- Botón Volver Arriba (Moficado a la Izquierda) --- */
+.scroll-top-btn {
+    position: fixed;
+    bottom: 30px;
+    /* Misma altura que el WhatsApp para simetría */
+    left: 30px;
+    /* <--- CAMBIO: Ahora a la izquierda */
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: var(--secondary);
+    color: var(--text);
+    border: none;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    z-index: 990;
+
+    /* Flex y tipografía */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+
+    /* Animaciones */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.scroll-top-btn:hover {
+    background-color: var(--secondary-dark);
+    transform: translateY(-3px);
+}
+
+/* Clase para mostrarlo */
+.scroll-top-btn.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Ajuste para móviles */
+@media (max-width: 768px) {
+    .scroll-top-btn {
+        width: 45px;
+        height: 45px;
+        left: 20px;
+        /* Ajuste en móvil */
+        bottom: 30px;
+    }
+}
+
+/* --- TOQUES MÁGICOS --- */
+.product-image {
+    position: relative;
+    overflow: hidden;
+}
+
+.product-image::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -75%;
+    z-index: 2;
+    display: block;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.3) 100%);
+    transform: skewX(-25deg);
+    opacity: 0;
+}
+
+.product-card:hover .product-image::before {
+    opacity: 1;
+    animation: shine 0.75s;
+}
+
+@keyframes shine {
+    100% {
+        left: 125%;
+    }
+}
+
+.hero-illustration i {
+    text-shadow: 0 0 20px rgba(78, 205, 196, 0.4);
+    transition: text-shadow 0.3s ease;
+}
+
+body.dark-mode .hero-illustration i {
+    text-shadow: 0 0 25px rgba(78, 205, 196, 0.6);
+}
+
+.image-frame {
+    box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.5), 0 10px 30px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.about-image:hover .image-frame {
+    transform: scale(1.02);
+    box-shadow: 0 0 0 5px var(--primary), 0 15px 40px rgba(78, 205, 196, 0.2);
+}
+
+.service-card {
+    border-bottom: 3px solid transparent;
+}
+
+.service-card:hover {
+    border-bottom: 3px solid var(--primary);
+}
+
+@media (max-width: 900px) {
+
+    .hero-container,
+    .about-container {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        text-align: center;
+        padding-top: 120px;
+    }
+
+    .hero-btns {
+        justify-content: center;
+    }
+
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+
+    .about-image {
+        order: -1;
+        max-width: 400px;
+        margin: 0 auto;
+    }
+
+    .nav-list {
+        display: none;
+    }
+
+    /* El botón de tema en el dropdown se oculta en móvil — va en la barra de nav */
+    .nav-theme-item {
+        display: none;
+    }
+
+    /* Menú móvil abierto — estilos antes en Object.assign de JS */
+    .nav-list.nav--open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 80px;
+        inset-inline: 0;
+        background-color: var(--surface);
+        padding: 20px;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        z-index: 999;
+        animation: heroFadeUp 0.3s ease both;
+    }
+
+    .mobile-menu-btn {
+        display: flex;
+    }
+
+    .mobile-controls {
+        display: flex;
+    }
+
+    .steps-grid {
+        flex-direction: column;
+    }
+
+    .step-connector {
+        transform: rotate(90deg);
+        margin: 10px 0;
+    }
+}
+
+@media (max-width: 768px) {
+    .modal-content.modal-sm {
+        width: 95%;
+        margin: 1vh auto;
+    }
+
+    .modal-header {
+        padding: 20px 15px;
+    }
+
+    .modal-body {
+        padding: 15px 20px;
+    }
+
+    .faq-question {
+        font-size: 1rem;
+        padding: 15px 20px;
+    }
+
+
+    .faq-answer > * {
+        padding-inline: 20px;
+    }
+
+    .faq-item.active .faq-answer > * {
+        padding: 0 20px 15px 20px;
+    }
+}
+
+/* ============================================================
+   HOVER GUARD — solo se activa en dispositivos con ratón/trackpad.
+   En iOS/Android los :hover no se aplican (no más "sticky hovers").
+   ============================================================ */
+@media (hover: hover) and (pointer: fine) {
+    .btn:hover                  { transform: translateY(-3px) scale(1.05); }
+    .feature:hover              { transform: translateY(-5px); }
+    .service-card:hover         { transform: translateY(-10px); }
+    .product-card:hover         { transform: translateY(-5px); }
+    .resource-card:hover        { transform: translateY(-3px); }
+    .step-card:hover            { transform: translateY(-3px); }
+    .faq-item:hover             { transform: translateY(-3px); box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08); }
+    .social-links-modal a:hover { transform: translateY(-3px); }
+    .image-frame:hover          { transform: scale(1.02); }
+    .service-card:hover         { border-bottom: 3px solid var(--primary); }
+    .nav-link:hover::after      { width: 100%; }
+    .nav-link:hover             { color: var(--primary); }
+    .theme-toggle:hover         { background-color: var(--primary); color: var(--white); }
+    .btn-icon:hover             { background-color: var(--secondary-dark); }
+    .whatsapp-float:hover       { background-color: #128c7e; transform: scale(1.1); }
+    .scroll-top-btn:hover       { transform: translateY(-3px); }
+    .footer-links a:hover       { opacity: 1; }
+    .modal-close:hover          { background-color: var(--accent); color: white; transform: rotate(90deg); }
+    .contact-btn:hover          { background-color: rgba(78, 205, 196, 0.05); }
+    .whatsapp-btn:hover         { border-color: #25d366; background-color: rgba(37, 211, 102, 0.05); }
+    .email-btn:hover            { border-color: var(--primary); background-color: rgba(78, 205, 196, 0.05); }
+}
+
+/* Feedback táctil para móviles (reemplaza el hover) */
+.service-card:active,
+.product-card:active,
+.resource-card:active,
+.feature:active,
+.faq-item:active {
+    transform: scale(0.98);
+    transition-duration: 0.08s;
+}
