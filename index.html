@@ -28,6 +28,7 @@
           as="style" onload="this.onload=null;this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"></noscript>
 
+    <link rel="stylesheet" href="tokens.css">
     <link rel="stylesheet" href="style.css">
 
     <!-- Tarjetón de presentación para Google (problema 11) -->
@@ -126,13 +127,12 @@
                 </div>
                 <div class="hero-image">
                     <div class="blob-shape"></div>
-                    <img src="assets/images/yassuri_profile.jpg" alt="Niños jugando" class="hero-img-main"
-                        style="display:none;">
+
 
                     <div class="hero-illustration">
-                        <i class="fas fa-shapes fa-spin-hover"></i>
-                        <i class="fas fa-rocket fa-bounce-hover"></i>
-                        <i class="fas fa-heart fa-beat-hover"></i>
+                        <i class="fas fa-shapes"></i>
+                        <i class="fas fa-rocket"></i>
+                        <i class="fas fa-heart"></i>
                     </div>
                 </div>
             </div>
@@ -358,8 +358,10 @@
                             <i class="fas fa-chevron-down"></i>
                         </button>
                         <div class="faq-answer">
-                            <p>Cada sesión tiene una duración de <strong>45 a 50 minutos</strong>, tiempo suficiente
-                                para trabajar de manera efectiva con tu pequeño en un ambiente cómodo y seguro.</p>
+                            <div class="faq-answer__inner">
+                                <p>Cada sesión tiene una duración de <strong>45 a 50 minutos</strong>, tiempo suficiente
+                                    para trabajar de manera efectiva con tu pequeño en un ambiente cómodo y seguro.</p>
+                            </div>
                         </div>
                     </div>
                     <div class="faq-item">
@@ -368,13 +370,15 @@
                             <i class="fas fa-chevron-down"></i>
                         </button>
                         <div class="faq-answer">
-                            <p>No trabajamos con seguros médicos, pero aceptamos diversos <strong>medios de
-                                    pago</strong> para tu comodidad:</p>
-                            <ul>
-                                <li><i class="fas fa-check"></i> Billeteras virtuales: Yape, Plin, Tunki</li>
-                                <li><i class="fas fa-check"></i> Transferencias bancarias: Interbank, BCP</li>
-                                <li><i class="fas fa-check"></i> PayPal</li>
-                            </ul>
+                            <div class="faq-answer__inner">
+                                <p>No trabajamos con seguros médicos, pero aceptamos diversos <strong>medios de
+                                        pago</strong> para tu comodidad:</p>
+                                <ul>
+                                    <li><i class="fas fa-check"></i> Billeteras virtuales: Yape, Plin, Tunki</li>
+                                    <li><i class="fas fa-check"></i> Transferencias bancarias: Interbank, BCP</li>
+                                    <li><i class="fas fa-check"></i> PayPal</li>
+                                </ul>
+                            </div>
                         </div>
                     </div>
                     <div class="faq-item">
@@ -383,25 +387,27 @@
                             <i class="fas fa-chevron-down"></i>
                         </button>
                         <div class="faq-answer">
-                            <p>Es importante estar atento a ciertas señales. Considera buscar apoyo profesional si notas
-                                que tu pequeño:</p>
-                            <ul>
-                                <li><i class="fas fa-heart"></i> Está más <strong>irritable, triste o ansioso</strong>
-                                    de lo habitual</li>
-                                <li><i class="fas fa-heart"></i> Ha cambiado su <strong>comportamiento</strong> de forma
-                                    notable</li>
-                                <li><i class="fas fa-heart"></i> Tiene <strong>dificultades en la escuela</strong> o
-                                    para relacionarse</li>
-                                <li><i class="fas fa-heart"></i> Presenta <strong>regresiones</strong> en su desarrollo
-                                </li>
-                                <li><i class="fas fa-heart"></i> Ha experimentado <strong>cambios en su sueño o
-                                        apetito</strong></li>
-                                <li><i class="fas fa-heart"></i> Ha vivido situaciones difíciles como
-                                    <strong>separación, duelo o bullying</strong>
-                                </li>
-                            </ul>
-                            <p class="highlight-text">Consultar a tiempo permite entender lo que está pasando y
-                                acompañarlo con el cuidado emocional que merece.</p>
+                            <div class="faq-answer__inner">
+                                <p>Es importante estar atento a ciertas señales. Considera buscar apoyo profesional si notas
+                                    que tu pequeño:</p>
+                                <ul>
+                                    <li><i class="fas fa-heart"></i> Está más <strong>irritable, triste o ansioso</strong>
+                                        de lo habitual</li>
+                                    <li><i class="fas fa-heart"></i> Ha cambiado su <strong>comportamiento</strong> de forma
+                                        notable</li>
+                                    <li><i class="fas fa-heart"></i> Tiene <strong>dificultades en la escuela</strong> o
+                                        para relacionarse</li>
+                                    <li><i class="fas fa-heart"></i> Presenta <strong>regresiones</strong> en su desarrollo
+                                    </li>
+                                    <li><i class="fas fa-heart"></i> Ha experimentado <strong>cambios en su sueño o
+                                            apetito</strong></li>
+                                    <li><i class="fas fa-heart"></i> Ha vivido situaciones difíciles como
+                                        <strong>separación, duelo o bullying</strong>
+                                    </li>
+                                </ul>
+                                <p class="highlight-text">Consultar a tiempo permite entender lo que está pasando y
+                                    acompañarlo con el cuidado emocional que merece.</p>
+                            </div>
                         </div>
                     </div>
                     <div class="faq-item">
@@ -410,14 +416,16 @@
                             <i class="fas fa-chevron-down"></i>
                         </button>
                         <div class="faq-answer">
-                            <p>Ofrecemos dos modalidades para adaptarnos a tus necesidades:</p>
-                            <ul>
-                                <li><i class="fas fa-video"></i> <strong>Sesiones virtuales:</strong> A través de
-                                    videollamada, desde la comodidad de tu hogar</li>
-                                <li><i class="fas fa-home"></i> <strong>Atención a domicilio:</strong> Nos desplazamos
-                                    hasta tu hogar para mayor comodidad</li>
-                            </ul>
-                            <p><em>Actualmente no contamos con consultorio presencial.</em></p>
+                            <div class="faq-answer__inner">
+                                <p>Ofrecemos dos modalidades para adaptarnos a tus necesidades:</p>
+                                <ul>
+                                    <li><i class="fas fa-video"></i> <strong>Sesiones virtuales:</strong> A través de
+                                        videollamada, desde la comodidad de tu hogar</li>
+                                    <li><i class="fas fa-home"></i> <strong>Atención a domicilio:</strong> Nos desplazamos
+                                        hasta tu hogar para mayor comodidad</li>
+                                </ul>
+                                <p><em>Actualmente no contamos con consultorio presencial.</em></p>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -434,30 +442,30 @@
             </div>
         </section>
 
-    </main><!-- ← cierre correcto de main, fuera del footer -->
+    </main>
 
-        <footer class="footer">
-            <div class="container footer-content">
-                <div class="footer-logo">
-                    <h3>Kintsu</h3>
-                    <p>Creciendo juntos, paso a paso.</p>
-                </div>
-                <div class="footer-links">
-                    <a href="#inicio">Inicio</a>
-                    <a href="#sobre-mi">Sobre Mí</a>
-                    <a href="#servicios">Servicios</a>
-                    <a href="#tienda">Tienda</a>
-                </div>
-                <div class="copyright">
-                    <p>© <span id="copyrightYear">2025</span> Kintsu. Todos los derechos reservados.</p>
-                </div>
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-logo">
+                <h3>Kintsu</h3>
+                <p>Creciendo juntos, paso a paso.</p>
             </div>
-        </footer>
+            <div class="footer-links">
+                <a href="#inicio">Inicio</a>
+                <a href="#sobre-mi">Sobre Mí</a>
+                <a href="#servicios">Servicios</a>
+                <a href="#tienda">Tienda</a>
+            </div>
+            <div class="copyright">
+                <p>© <span id="copyrightYear">2025</span> Kintsu. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
 
         <div id="contactModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
             <div class="modal-overlay"></div>
             <div class="modal-content modal-sm">
-                <button class="modal-close" onclick="closeContactModal()" aria-label="Cerrar ventana de contacto">
+                <button class="modal-close" id="modalCloseBtn" aria-label="Cerrar ventana de contacto">
                     <i class="fas fa-times" aria-hidden="true"></i>
                 </button>
                 <div class="modal-header">

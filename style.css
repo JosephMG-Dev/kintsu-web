@@ -1,28 +1,13 @@
 :root {
-    /* --- PALETA DE COLORES --- */
-    --primary: #4ECDC4;          /* Turquesa principal */
-    --primary-dark: #3dbdb5;
-    --secondary: #FFE66D;        /* Amarillo */
-    --secondary-dark: #f7d74d;
-    --accent: #FF6B6B;           /* Rojo/coral */
-    --yellow-icon: #e6c200;      /* Amarillo oscuro para íconos sobre fondo claro */
+    /* ── Tokens compartidos: ver tokens.css ── */
 
-    --background: #F7FFF7;
-    --surface: #FFFFFF;
+    /* Colores exclusivos del sitio público */
+    --yellow-icon: #e6c200;
     --section-alt-bg: #F0F7F4;
-
-    --text: #2D3436;
-    --text-light: #636e72;
-    --white: #FFFFFF;
-
     --header-bg: rgba(247, 255, 247, 0.95);
-    --shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-    --border-color: #eee;
-
     --hero-gradient: linear-gradient(135deg, #F7FFF7 0%, #E0F7FA 100%);
 
-    --radius: 16px;
-    --font-main: 'Outfit', sans-serif;
+    /* Tipografía exclusiva */
     --font-display: 'Fredoka', sans-serif;
     --font-hand: 'Patrick Hand', cursive;
 
@@ -189,7 +174,7 @@ section {
 /* AQUÍ SE ARREGLA EL ESPACIO ENTRE 'SOBRE MÍ' Y 'SERVICIOS' */
 .about {
     padding-top: 60px;
-    padding-bottom: 0px;
+    padding-bottom: 20px;
 }
 
 .services {
@@ -575,7 +560,7 @@ section {
 }
 
 .about-content h2 {
-    font-size: 2.5rem;
+    font-size: var(--text-h2);
     margin-bottom: 20px;
 }
 
@@ -938,7 +923,7 @@ body.dark-mode .resource-card.highlight-card {
 
 .resource-icon.color-2 {
     background-color: rgba(255, 230, 109, 0.2);
-    color: #e6c200;
+    color: var(--yellow-icon);
 }
 
 .resource-icon.color-3 {
@@ -1050,26 +1035,25 @@ body.dark-mode .resource-card.highlight-card {
 }
 
 .faq-answer {
-    /* grid-template-rows: 0fr→1fr anima solo en el compositor (sin reflow) */
-    display: grid;
-    grid-template-rows: 0fr;
-    transition: grid-template-rows 0.4s ease, opacity 0.35s ease;
+    max-height: 0;
+    overflow: hidden;
     opacity: 0;
+    transition: max-height 0.45s cubic-bezier(0.25, 0.8, 0.25, 1),
+                opacity 0.35s ease,
+                padding 0.35s ease;
 }
 
-/* Cada hijo directo necesita overflow:hidden para que coläpse a 0 */
-.faq-answer > * {
-    min-height: 0;
-    overflow: hidden;
-    padding-inline: 30px;
+/* El wrapper mantiene el padding/spacing del contenido */
+.faq-answer__inner {
+    padding: 0 30px;
 }
 
 .faq-item.active .faq-answer {
-    grid-template-rows: 1fr;
+    max-height: 800px; /* Suficiente para cualquier respuesta */
     opacity: 1;
 }
 
-.faq-item.active .faq-answer > * {
+.faq-item.active .faq-answer__inner {
     padding-bottom: 30px;
 }
 
@@ -1192,7 +1176,7 @@ body.dark-mode .footer {
     padding-top: 20px;
     width: 100%;
     font-size: 0.9rem;
-    opacity: 0.6;
+    opacity: 0.75;
 }
 
 /* --- Modal (Fix: Dark Mode + No Scroll) --- */
@@ -1262,12 +1246,12 @@ body.dark-mode .footer {
 
 .modal-close {
     position: absolute;
-    top: 15px;
-    right: 15px;
+    top: 10px;
+    right: 10px;
     background-color: rgba(255, 255, 255, 0.9);
     border: none;
-    width: 35px;
-    height: 35px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
     cursor: pointer;
     font-size: 1.1rem;
@@ -1427,8 +1411,8 @@ body.dark-mode .location-notice {
 }
 
 .social-links-modal a {
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
     background-color: var(--section-alt-bg);
     display: flex;
@@ -1450,10 +1434,6 @@ body.dark-mode .location-notice {
 }
 
 /* --- Flotantes --- */
-.whatsapp-float {
-    /* Nos aseguramos de que el globo pueda salirse del botón */
-    overflow: visible;
-}
 
 .whatsapp-tooltip {
     position: absolute;
@@ -1539,11 +1519,18 @@ body.dark-mode .location-notice {
     justify-content: center;
     transition: all 0.3s ease;
     animation: pulse 2s infinite;
+    overflow: visible;
 }
 
 .whatsapp-float:hover {
     background-color: #128c7e;
     transform: scale(1.1);
+}
+
+@keyframes pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5); }
+    70%  { box-shadow: 0 0 0 12px rgba(37, 211, 102, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
 }
 
 /* --- ANIMACIONES HERO (sin GSAP — CSS puro) --- */
@@ -1805,11 +1792,11 @@ body.dark-mode .hero-illustration i {
     }
 
 
-    .faq-answer > * {
+    .faq-answer__inner {
         padding-inline: 20px;
     }
 
-    .faq-item.active .faq-answer > * {
+    .faq-item.active .faq-answer__inner {
         padding: 0 20px 15px 20px;
     }
 }
@@ -1851,3 +1838,20 @@ body.dark-mode .hero-illustration i {
     transform: scale(0.98);
     transition-duration: 0.08s;
 }
+
+/* --- Ocultar flotantes cuando el modal está abierto --- */
+.modal--open ~ .whatsapp-float,
+.modal--open ~ .scroll-top-btn {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+/* --- ACCESIBILIDAD: Sin animaciones si el usuario lo prefiere --- */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

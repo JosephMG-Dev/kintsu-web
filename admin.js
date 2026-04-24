@@ -57,7 +57,7 @@ function renderPatients(patients) {
                  style="background:${p.avatarColor};color:${p.avatarTextColor};"
                  aria-hidden="true">${p.inicial}</div>
             <h3>${p.nombre}</h3>
-            <p style="color:#888;">${p.edad} años</p>
+            <p style="color:var(--text-muted);">${p.edad} años</p>
             <small style="color:var(--primary);font-weight:bold;">${p.terapia}</small>
         </div>
     `).join('');
@@ -155,6 +155,32 @@ document.addEventListener('DOMContentLoaded', () => {
     // ── Copyright dinámico ─────────────────────────
     const yearEl = document.getElementById('copyrightYear');
     if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+    // ── Login handlers ────────────────────────────
+    document.getElementById('passwordInput')?.addEventListener('keydown', e => {
+        if (e.key === 'Enter') handleLogin();
+    });
+    document.querySelector('.btn-login')?.addEventListener('click', handleLogin);
+    document.querySelector('.toggle-pass')?.addEventListener('click', togglePasswordVisibility);
+
+    // ── Agenda externa ────────────────────────────
+    document.getElementById('btnVerAgenda')?.addEventListener('click', () => {
+        window.open('https://calendly.com', '_blank');
+    });
+
+    // ── Selector de tipo de documento (delegation) ─
+    document.querySelector('.doc-type-selector')?.addEventListener('click', e => {
+        const btn = e.target.closest('.doc-type-btn');
+        if (!btn) return;
+        const tipo = btn.id.replace('btn-tipo-', '');
+        seleccionarTipo(tipo, btn);
+    });
+
+    // ── Acciones del informe generado ─────────────
+    document.getElementById('btnGenerar')?.addEventListener('click', generarDocumento);
+    document.getElementById('btnEditar')?.addEventListener('click', toggleEditarInforme);
+    document.querySelector('.btn-pdf')?.addEventListener('click', descargarPDF);
+    document.querySelector('.btn-copy')?.addEventListener('click', copiarInforme);
 });
 
 function handleLogin() {
@@ -226,9 +252,15 @@ function openPatient(nombre, edad) {
     document.getElementById('panelName').textContent = nombre;
     document.getElementById('panelAge').textContent  = `${edad} años`;
 
-    // Pre-rellenar el generador para ahorrar tiempo
-    document.getElementById('iaNombre').value = nombre;
-    document.getElementById('iaEdad').value   = `${edad} años`;
+    // Pre-rellenar TODOS los formularios para ahorrar tiempo
+    ['iaNombre', 'notaNombre', 'consNombre'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = nombre;
+    });
+    ['iaEdad', 'notaEdad', 'consEdad'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = `${edad} años`;
+    });
 
     panel.classList.add('open');
 
@@ -264,7 +296,10 @@ function seleccionarTipo(tipo, btnEl) {
     btnEl.classList.add('active');
     ['nota', 'informe', 'constancia'].forEach(t => {
         const f = document.getElementById(`form-${t}`);
-        if (f) f.style.display = t === tipo ? '' : 'none';
+        if (f) {
+            if (t === tipo) f.classList.add('active');
+            else f.classList.remove('active');
+        }
     });
     const resultado = document.getElementById('resultadoInforme');
     resultado.style.display = 'none';

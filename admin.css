@@ -3,13 +3,8 @@
    ============================================ */
 
 :root {
-    --primary: #4ECDC4;
-    --secondary: #FFE66D;
-    --text: #2D3436;
-    --bg: #F7FFF7;
-    --white: #fff;
+    /* ── Tokens compartidos: ver tokens.css ── */
     --sidebar-width: 250px;
-    --card-radius: 20px;
 }
 
 /* --- ACCESIBILIDAD: Sin animaciones si el usuario lo prefiere --- */
@@ -21,8 +16,8 @@
 }
 
 body {
-    font-family: 'Outfit', sans-serif;
-    background: var(--bg);
+    font-family: var(--font-main);
+    background: var(--background);
     color: var(--text);
     display: flex;
     height: 100vh;
@@ -33,12 +28,13 @@ body {
 /* --- SIDEBAR (Menú lateral) --- */
 .sidebar {
     width: var(--sidebar-width);
-    background: var(--white);
+    background: var(--surface);
     padding: 25px;
     box-shadow: 2px 0 10px rgba(0, 0, 0, 0.05);
     display: flex;
     flex-direction: column;
     z-index: 10;
+    overflow-y: auto;
 }
 
 .brand {
@@ -56,12 +52,17 @@ body {
     margin-bottom: 10px;
     border-radius: 12px;
     cursor: pointer;
-    color: #666;
+    color: var(--text-light);
     transition: all 0.3s;
     display: flex;
     align-items: center;
     gap: 12px;
     font-weight: 500;
+}
+
+.menu-item:focus-visible {
+    outline: 3px solid var(--primary);
+    outline-offset: -3px;
 }
 
 .menu-item:hover,
@@ -92,7 +93,7 @@ body {
 }
 
 .card {
-    background: var(--white);
+    background: var(--surface);
     padding: 30px;
     border-radius: 20px;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
@@ -108,12 +109,15 @@ h2 {
 h3 {
     margin-top: 0;
     font-size: 1.1rem;
-    opacity: 0.8;
+}
+
+.card > h3 {
+    color: var(--text-light);
 }
 
 /* --- DASHBOARD --- */
 .dashboard-subtitle {
-    color: #888;
+    color: var(--text-muted);
     margin: 0;
 }
 
@@ -140,7 +144,7 @@ h3 {
     font-weight: 700;
     margin: 0;
     color: white;
-    font-family: 'Outfit', sans-serif;
+    font-family: var(--font-main);
 }
 
 .appointment-name {
@@ -215,8 +219,8 @@ h3 {
     width: 200px;
     padding: 10px 15px;
     border-radius: 20px;
-    border: 1px solid #ddd;
-    font-family: 'Outfit', sans-serif;
+    border: 1px solid var(--border-color);
+    font-family: var(--font-main);
     font-size: 0.9rem;
     transition: border-color 0.2s;
 }
@@ -227,8 +231,8 @@ h3 {
 }
 
 .patient-card {
-    background: #fff;
-    border: 2px solid #f0f0f0;
+    background: var(--surface);
+    border: 2px solid var(--border-color);
     padding: 25px;
     border-radius: 16px;
     text-align: center;
@@ -245,7 +249,7 @@ h3 {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    color: #aaa;
+    color: var(--text-muted);
 }
 
 .patient-card:hover {
@@ -285,7 +289,7 @@ label {
     margin-bottom: 8px;
     font-weight: 600;
     font-size: 0.9rem;
-    color: #555;
+    color: var(--text-light);
 }
 
 input,
@@ -293,7 +297,7 @@ textarea,
 select {
     width: 100%;
     padding: 12px 15px;
-    border: 1px solid #ddd;
+    border: 1px solid var(--border-color);
     border-radius: 10px;
     font-family: inherit;
     font-size: 0.95rem;
@@ -302,10 +306,12 @@ select {
 }
 
 input:focus,
-textarea:focus {
+textarea:focus,
+select:focus {
     border-color: var(--primary);
     outline: none;
-    background: #fff;
+    background: var(--surface);
+    box-shadow: 0 0 0 3px rgba(78, 205, 196, 0.15);
 }
 
 textarea {
@@ -348,7 +354,16 @@ textarea {
     line-height: 1.8;
     font-size: 0.95rem;
     border-radius: 0 15px 15px 0;
-    color: #444;
+    color: var(--text);
+}
+
+#resultadoInforme:empty::before {
+    content: "Tu documento generado aparecerá aquí...";
+    color: var(--text-muted);
+    font-style: italic;
+    display: block;
+    text-align: center;
+    padding: 40px 0;
 }
 
 /* --- SECCIONES (Navegación) --- */
@@ -373,7 +388,7 @@ textarea {
     right: -100%;
     width: 400px;
     height: 100%;
-    background: white;
+    background: var(--surface);
     box-shadow: -5px 0 30px rgba(0, 0, 0, 0.1);
     z-index: 100;
     padding: 40px;
@@ -401,9 +416,11 @@ textarea {
     border: none;
     font-size: 1.5rem;
     cursor: pointer;
-    color: #888;
+    color: var(--text-muted);
     line-height: 1;
-    padding: 5px;
+    padding: 8px;
+    min-width: 44px;
+    min-height: 44px;
     border-radius: 50%;
     transition: color 0.2s, background 0.2s;
     display: flex;
@@ -412,12 +429,12 @@ textarea {
 }
 
 .btn-panel-close:hover {
-    color: #e74c3c;
-    background: rgba(231, 76, 60, 0.08);
+    color: var(--danger);
+    background: var(--danger-light);
 }
 
 .patient-summary {
-    background: #f5f5f5;
+    background: var(--surface-alt);
     padding: 15px;
     border-radius: 10px;
     margin-bottom: 20px;
@@ -440,14 +457,14 @@ textarea {
     justify-content: space-between;
     align-items: center;
     padding: 15px;
-    background: #f9f9f9;
+    background: var(--surface-alt);
     border-radius: 10px;
     margin-bottom: 10px;
     transition: 0.2s;
 }
 
 .file-item:hover {
-    background: #f0f0f0;
+    background: var(--border-color);
 }
 
 .file-item__info {
@@ -458,7 +475,7 @@ textarea {
 
 .file-date {
     display: block;
-    color: #888;
+    color: var(--text-muted);
     font-size: 0.82rem;
     margin-top: 2px;
 }
@@ -475,7 +492,7 @@ textarea {
 }
 
 .file-icon {
-    color: #e74c3c;
+    color: var(--danger);
     margin-right: 10px;
     font-size: 1.2rem;
 }
@@ -489,23 +506,28 @@ textarea {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    background: #f9f9f9;
+    background: var(--surface-alt);
 }
 
 .calendar-placeholder {
     text-align: center;
-    padding: 40px;
+    padding: 60px 40px;
 }
 
 .calendar-placeholder__icon {
-    font-size: 4rem;
+    font-size: 5rem;
     color: var(--primary);
-    margin-bottom: 20px;
+    margin-bottom: 25px;
     display: block;
+    opacity: 0.3;
+}
+
+.calendar-placeholder h3 {
+    color: var(--text);
 }
 
 .calendar-placeholder__text {
-    color: #666;
+    color: var(--text-light);
     max-width: 400px;
     margin: 0 auto 20px;
 }
@@ -528,14 +550,14 @@ textarea {
 
 /* --- VALIDACIÓN DEL FORMULARIO --- */
 .field-error {
-    border-color: #e74c3c !important;
+    border-color: var(--danger) !important;
     background: #fff5f5 !important;
     animation: shake 0.35s ease;
 }
 
 .error-msg {
     display: block;
-    color: #e74c3c;
+    color: var(--danger);
     font-size: 0.8rem;
     margin-top: 5px;
     font-weight: 500;
@@ -607,7 +629,7 @@ textarea {
 }
 
 .login-subtitle {
-    color: rgba(255, 255, 255, 0.5);
+    color: rgba(255, 255, 255, 0.7);
     font-size: 0.9rem;
     margin: 0 0 35px;
 }
@@ -667,6 +689,9 @@ textarea {
     display: flex;
     align-items: center;
     gap: 6px;
+}
+
+.login-error:not(:empty) {
     animation: shake 0.35s ease;
 }
 
@@ -724,8 +749,8 @@ textarea {
 }
 
 .btn-logout:hover {
-    background: rgba(231, 76, 60, 0.08);
-    color: #e74c3c;
+    background: var(--danger-light);
+    color: var(--danger);
 }
 
 .btn-logout i { width: 20px; text-align: center; }
@@ -785,12 +810,12 @@ textarea {
 }
 
 .btn-copy:hover {
-    background: #e2e6ea;
+    background: var(--border-color);
     transform: translateY(-2px);
 }
 
 .btn-copy.copied {
-    background: #2ecc71;
+    background: var(--success);
     color: white;
 }
 
@@ -808,14 +833,14 @@ textarea {
     align-items: center;
     gap: 6px;
     padding: 18px 12px;
-    background: white;
-    border: 2px solid #e8e8e8;
+    background: var(--surface);
+    border: 2px solid var(--border-color);
     border-radius: 16px;
     cursor: pointer;
     font-family: inherit;
     text-align: center;
     transition: all 0.25s;
-    color: #888;
+    color: var(--text-muted);
 }
 
 .doc-type-btn i {
@@ -825,13 +850,13 @@ textarea {
 
 .doc-type-btn strong {
     font-size: 0.9rem;
-    color: #444;
+    color: var(--text);
     display: block;
 }
 
 .doc-type-btn span {
     font-size: 0.75rem;
-    color: #aaa;
+    color: var(--text-muted);
     display: block;
     line-height: 1.3;
 }
@@ -860,7 +885,7 @@ textarea {
 
 /* Campo obligatorio * */
 .req {
-    color: #e74c3c;
+    color: var(--danger);
     font-weight: 700;
 }
 
@@ -883,7 +908,7 @@ textarea {
     cursor: pointer;
     transition: all 0.2s;
     font-weight: 400;
-    color: #444;
+    color: var(--text);
     font-size: 0.88rem;
     line-height: 1.3;
     user-select: none;
@@ -909,7 +934,7 @@ textarea {
 .rec-item:has(input:checked) {
     border-color: var(--primary);
     background: rgba(78, 205, 196, 0.08);
-    color: #2D3436;
+    color: var(--text);
     font-weight: 500;
 }
 
@@ -918,9 +943,9 @@ textarea {
     flex: 1;
     min-width: 130px;
     padding: 13px 20px;
-    background: #f1f3f4;
-    color: #444;
-    border: none;
+    background: transparent;
+    color: var(--primary);
+    border: 2px solid var(--primary);
     border-radius: 12px;
     font-family: inherit;
     font-size: 0.95rem;
@@ -934,7 +959,7 @@ textarea {
 }
 
 .btn-edit:hover {
-    background: #e2e6ea;
+    background: rgba(78, 205, 196, 0.08);
     transform: translateY(-2px);
 }
 
@@ -956,6 +981,45 @@ textarea {
     transition: outline 0.2s, box-shadow 0.2s;
 }
 
+/* --- Doc form visibility (no inline style) --- */
+.doc-form {
+    display: none;
+}
+
+.doc-form.active {
+    display: block;
+}
+
+/* --- Loading state on generate button --- */
+.btn-generate:disabled,
+.btn-generate.loading {
+    opacity: 0.7;
+    cursor: wait;
+    pointer-events: none;
+}
+
+.btn-generate.loading::after {
+    content: '';
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+    margin-left: 8px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* --- Form legend --- */
+.form-legend {
+    font-size: 0.82rem;
+    color: var(--text-light);
+    margin-bottom: 16px;
+}
+
 /* --- Responsive --- */
 @media (max-width: 768px) {
     body {
@@ -970,6 +1034,7 @@ textarea {
         justify-content: space-around;
         position: sticky;
         top: 0;
+        overflow-y: visible;
     }
 
     .brand {
@@ -977,6 +1042,19 @@ textarea {
     }
 
     .menu-item span {
+        display: none;
+    }
+
+    .sidebar-spacer {
+        display: none;
+    }
+
+    .btn-logout {
+        padding: 12px;
+        justify-content: center;
+    }
+
+    .btn-logout span {
         display: none;
     }
 

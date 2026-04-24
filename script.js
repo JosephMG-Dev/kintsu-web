@@ -194,6 +194,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const modalOverlay = document.querySelector('.modal-overlay');
     if (modalOverlay) modalOverlay.addEventListener('click', closeContactModal);
 
+    document.getElementById('modalCloseBtn')?.addEventListener('click', closeContactModal);
+
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') closeContactModal();
     });

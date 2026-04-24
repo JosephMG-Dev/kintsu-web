@@ -1,0 +1,40 @@
+/* ============================================
+   KINTSU — Design Tokens (compartidos)
+   Fuente única de verdad para colores, fuentes
+   y espaciado usados en style.css y admin.css.
+   NO duplicar estas variables en otros archivos.
+   ============================================ */
+:root {
+    /* Paleta de colores */
+    --primary: #4ECDC4;
+    --primary-dark: #3dbdb5;
+    --secondary: #FFE66D;
+    --secondary-dark: #f7d74d;
+    --accent: #FF6B6B;
+
+    /* Fondos */
+    --background: #F7FFF7;
+    --surface: #FFFFFF;
+
+    /* Texto */
+    --text: #2D3436;
+    --text-light: #636e72;
+    --white: #FFFFFF;
+
+    /* Fondos alternativos */
+    --surface-alt: #F5F5F5;
+
+    /* Colores semánticos */
+    --danger: #e74c3c;
+    --danger-light: rgba(231, 76, 60, 0.08);
+    --success: #2ecc71;
+    --text-muted: #888888;
+
+    /* Bordes y sombras */
+    --radius: 16px;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    --border-color: #eee;
+
+    /* Tipografía base */
+    --font-main: 'Outfit', sans-serif;
+}

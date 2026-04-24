@@ -8,6 +8,7 @@
     <title>Kintsu Admin | Gestión Clínica</title>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="tokens.css">
     <link rel="stylesheet" href="admin.css">
 
 
@@ -31,14 +32,13 @@
                         type="password"
                         id="passwordInput"
                         placeholder="Ingresa tu contraseña"
-                        autocomplete="current-password"
-                        onkeydown="if(event.key==='Enter') handleLogin()">
-                    <button type="button" class="toggle-pass" onclick="togglePasswordVisibility()" aria-label="Mostrar contraseña">
+                        autocomplete="current-password">
+                    <button type="button" class="toggle-pass" aria-label="Mostrar contraseña">
                         <i class="fas fa-eye" id="eyeIcon"></i>
                     </button>
                 </div>
                 <div id="loginError" class="login-error" role="alert" aria-live="polite"></div>
-                <button class="btn-login" onclick="handleLogin()">
+                <button class="btn-login">
                     <i class="fas fa-lock-open"></i> Ingresar al Panel
                 </button>
             </div>
@@ -100,8 +100,7 @@
                     <button class="btn-generate btn-generate--sm" data-section="informes" id="btnQuickInforme">
                         <i class="fas fa-plus" aria-hidden="true"></i> Nuevo Informe
                     </button>
-                    <button class="btn-generate btn-generate--sm btn-generate--secondary" id="btnVerAgenda"
-                            onclick="window.open('https://calendly.com', '_blank')">
+                    <button class="btn-generate btn-generate--sm btn-generate--secondary" id="btnVerAgenda">
                         <i class="fas fa-calendar-check" aria-hidden="true"></i> Ver Agenda Completa
                     </button>
                 </div>
@@ -161,6 +160,8 @@
             </button>
         </div>
 
+        <div class="patient-overlay-backdrop" id="patientBackdrop"></div>
+
         <div id="informes" class="section">
             <div class="header-admin">
                 <h2><i class="fas fa-file-medical"></i> Documentos Clínicos</h2>
@@ -168,17 +169,17 @@
 
             <!-- SELECTOR DE TIPO -->
             <div class="doc-type-selector">
-                <button class="doc-type-btn active" id="btn-tipo-nota" onclick="seleccionarTipo('nota', this)">
+                <button class="doc-type-btn active" id="btn-tipo-nota">
                     <i class="fas fa-pen-to-square"></i>
                     <strong>Nota de Sesión</strong>
                     <span>Registro rápido post-sesión</span>
                 </button>
-                <button class="doc-type-btn" id="btn-tipo-informe" onclick="seleccionarTipo('informe', this)">
+                <button class="doc-type-btn" id="btn-tipo-informe">
                     <i class="fas fa-file-lines"></i>
                     <strong>Informe de Evaluación</strong>
                     <span>Documento formal completo</span>
                 </button>
-                <button class="doc-type-btn" id="btn-tipo-constancia" onclick="seleccionarTipo('constancia', this)">
+                <button class="doc-type-btn" id="btn-tipo-constancia">
                     <i class="fas fa-certificate"></i>
                     <strong>Constancia de Atención</strong>
                     <span>Certificado para padres/colegios</span>
@@ -186,13 +187,14 @@
             </div>
 
             <div class="card">
+                <p class="form-legend"><span class="req">*</span> Campo obligatorio</p>
 
                 <!-- ====== FORMULARIO: NOTA DE SESIÓN ====== -->
-                <div id="form-nota" class="doc-form">
+                <div id="form-nota" class="doc-form active">
                     <div class="form-grid">
                         <div>
                             <label>Nombre del Paciente <span class="req">*</span></label>
-                            <input type="text" id="notaNombre" placeholder="Ej: Valentina">
+                            <input type="text" id="notaNombre" placeholder="Ej: Valentina" required aria-required="true">
                         </div>
                         <div>
                             <label>Edad</label>
@@ -200,7 +202,7 @@
                         </div>
                         <div>
                             <label>Fecha de Sesión <span class="req">*</span></label>
-                            <input type="date" id="notaFecha">
+                            <input type="date" id="notaFecha" required aria-required="true">
                         </div>
                         <div>
                             <label>N° de Sesión</label>
@@ -209,7 +211,7 @@
                         <div class="full-width">
                             <label>Objetivos trabajados en esta sesión <span class="req">*</span></label>
                             <textarea id="notaObjetivos" style="min-height:80px;"
-                                placeholder="Ej: Trabajamos técnicas de respiración para la calma y el juego simbólico orientado a la identificación de emociones."></textarea>
+                                placeholder="Ej: Trabajamos técnicas de respiración para la calma y el juego simbólico orientado a la identificación de emociones." required aria-required="true"></textarea>
                         </div>
                         <div class="full-width">
                             <label>Observaciones conductuales</label>
@@ -229,20 +231,20 @@
                 </div>
 
                 <!-- ====== FORMULARIO: INFORME DE EVALUACIÓN ====== -->
-                <div id="form-informe" class="doc-form" style="display:none;">
+                <div id="form-informe" class="doc-form">
                     <div class="form-grid">
                         <div>
                             <label>Nombre del Paciente <span class="req">*</span></label>
-                            <input type="text" id="iaNombre" placeholder="Ej: Valentina">
+                            <input type="text" id="iaNombre" placeholder="Ej: Valentina" required aria-required="true">
                         </div>
                         <div>
                             <label>Edad <span class="req">*</span></label>
-                            <input type="text" id="iaEdad" placeholder="Ej: 5 años 3 meses">
+                            <input type="text" id="iaEdad" placeholder="Ej: 5 años 3 meses" required aria-required="true">
                         </div>
                         <div class="full-width">
                             <label>Motivo de Consulta <span class="req">*</span></label>
                             <textarea id="iaMotivo" style="min-height:90px;"
-                                placeholder="Ej: Los padres refieren que la niña presenta dificultades para controlar sus emociones, con episodios frecuentes de llanto e irritabilidad tanto en casa como en el colegio."></textarea>
+                                placeholder="Ej: Los padres refieren que la niña presenta dificultades para controlar sus emociones, con episodios frecuentes de llanto e irritabilidad tanto en casa como en el colegio." required aria-required="true"></textarea>
                         </div>
                         <div class="full-width">
                             <label>Técnicas e Instrumentos Utilizados</label>
@@ -268,11 +270,11 @@
                 </div>
 
                 <!-- ====== FORMULARIO: CONSTANCIA DE ATENCIÓN ====== -->
-                <div id="form-constancia" class="doc-form" style="display:none;">
+                <div id="form-constancia" class="doc-form">
                     <div class="form-grid">
                         <div>
                             <label>Nombre del Paciente <span class="req">*</span></label>
-                            <input type="text" id="consNombre" placeholder="Ej: Valentina García Pérez">
+                            <input type="text" id="consNombre" placeholder="Ej: Valentina García Pérez" required aria-required="true">
                         </div>
                         <div>
                             <label>Edad</label>
@@ -280,7 +282,7 @@
                         </div>
                         <div>
                             <label>Tipo de Atención <span class="req">*</span></label>
-                            <select id="consTipo">
+                            <select id="consTipo" required aria-required="true">
                                 <option value="">— Seleccionar —</option>
                                 <option value="Terapia Psicológica Infanto-Juvenil">Terapia Psicológica</option>
                                 <option value="Evaluación Psicológica">Evaluación Psicológica</option>
@@ -294,7 +296,7 @@
                         </div>
                         <div class="full-width">
                             <label>Período de Atención <span class="req">*</span></label>
-                            <input type="text" id="consPeriodo" placeholder="Ej: noviembre 2024 — marzo 2025">
+                            <input type="text" id="consPeriodo" placeholder="Ej: noviembre 2024 — marzo 2025" required aria-required="true">
                         </div>
                         <div class="full-width">
                             <label>Motivo de la Constancia <span style="font-weight:400;color:#999;">(opcional)</span></label>
@@ -303,20 +305,20 @@
                     </div>
                 </div>
 
-                <button class="btn-generate" id="btnGenerar" onclick="generarDocumento()">
+                <button class="btn-generate" id="btnGenerar">
                     <i class="fas fa-file-lines"></i> Generar Documento
                 </button>
 
                 <div id="resultadoInforme"></div>
 
                 <div id="pdfActions" class="pdf-actions">
-                    <button class="btn-edit" id="btnEditar" onclick="toggleEditarInforme()">
+                    <button class="btn-edit" id="btnEditar">
                         <i class="fas fa-pen"></i> Editar
                     </button>
-                    <button class="btn-pdf" onclick="descargarPDF()">
+                    <button class="btn-pdf">
                         <i class="fas fa-file-pdf"></i> Descargar PDF
                     </button>
-                    <button class="btn-copy" onclick="copiarInforme()">
+                    <button class="btn-copy">
                         <i class="fas fa-copy"></i> Copiar Texto
                     </button>
                 </div>
